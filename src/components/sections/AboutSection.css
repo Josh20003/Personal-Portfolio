@@ -1,0 +1,84 @@
+.about-section {
+    font-family: var(--font-body);
+    color: var(--text-secondary);
+}
+
+.command-line {
+    margin-top: 15px;
+}
+
+.prompt {
+    color: var(--text-primary);
+    margin-right: 10px;
+}
+
+.command {
+    color: var(--accent-gold);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+}
+
+.output {
+    margin-top: 10px;
+    margin-left: 20px;
+    color: var(--accent-blue);
+}
+
+.return-arrow {
+    color: var(--text-secondary);
+    margin-right: 5px;
+}
+
+.cursor-line {
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+.stats-container {
+    margin-top: 40px;
+    border-top: 1px dashed var(--panel-shadow);
+    padding-top: 20px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    width: 40px;
+    color: var(--accent-gold);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+}
+
+.stat-bar {
+    display: flex;
+    gap: 4px;
+}
+
+.stat-bar .block {
+    width: 20px;
+    height: 20px;
+    background: #111;
+    border: 1px solid #333;
+}
+
+.hp-bar .block.active {
+    background: #00ff00;
+    border-color: #00cc00;
+    box-shadow: 0 0 5px #00ff00;
+}
+
+.mp-bar .block.active {
+    background: #0088ff;
+    border-color: #0066cc;
+    box-shadow: 0 0 5px #0088ff;
+}
+
+.xp-bar .block.active {
+    background: #ffaa00;
+    border-color: #cc8800;
+    box-shadow: 0 0 5px #ffaa00;
+}

@@ -1,0 +1,46 @@
+.skills-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 10px;
+}
+
+.skill-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.skill-info {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.skill-lvl {
+    font-family: var(--font-heading);
+    color: var(--accent-gold);
+    font-size: 0.8rem;
+    min-width: 60px;
+}
+
+.skill-name {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.skill-progress {
+    display: flex;
+    gap: 4px;
+}
+
+.skill-block {
+    width: 25px;
+    height: 20px;
+    border: 1px solid #333;
+    transition: all 0.3s;
+}
+
+.skill-block.active {
+    box-shadow: 0 0 5px currentColor;
+}
