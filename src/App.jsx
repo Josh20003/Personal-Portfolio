@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { playConfirm, playNavigate } from './utils/SoundManager';
 import './index.css';
 import VillageMap from './components/VillageMap';
 import AboutSection from './components/sections/AboutSection';
@@ -20,18 +21,17 @@ function App() {
   };
 
   const handleHouseClick = (houseId) => {
+    // Play navigation sound
+    playNavigate();
+
     // Scroll to the respective section
     if (sectionRefs[houseId] && sectionRefs[houseId].current) {
       sectionRefs[houseId].current.scrollIntoView({ behavior: 'smooth' });
     }
-
-    // Auto-play music on first interaction if not already playing (browsers require interaction to play audio)
-    if (!isMusicPlaying && audioRef.current) {
-      audioRef.current.play().then(() => setIsMusicPlaying(true)).catch(e => console.log("Audio autoplay blocked:", e));
-    }
   };
 
   const toggleMusic = () => {
+    playConfirm();
     if (isMusicPlaying) {
       audioRef.current.pause();
     } else {
@@ -54,7 +54,7 @@ function App() {
           <button className="music-toggle-btn" onClick={toggleMusic} title="Toggle RPG Music">
             {isMusicPlaying ? '🔊 MUSIC ON' : '🔈 MUSIC OFF'}
           </button>
-          <p className="instruction blink-text">CLICK A HOUSE TO EXPLORE</p>
+          <p className="instruction blink-text"></p>
         </div>
       </header>
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './VillageMap.css';
+import { playMenuSelect } from '../utils/SoundManager';
 
 const HOUSES = {
     about: { id: 'about', label: '🏠 ABOUT', src: '/yellow-house.png', size: 95 },
@@ -89,6 +90,9 @@ const VillageMap = ({ onHouseClick }) => {
 
     const handleHouseClick = (houseId) => {
         if (isMoving || houseId === currentHouseId) return;
+
+        // Play RPG select sound
+        playMenuSelect();
 
         const startIndex = RING_PATH.findIndex(p => p.houseId === currentHouseId);
         const endIndex = RING_PATH.findIndex(p => p.houseId === houseId);
