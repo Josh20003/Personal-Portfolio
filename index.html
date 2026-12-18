@@ -8,6 +8,23 @@
     <link rel="preload" href="/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/night.svg" as="image" />
+    <script>
+      // Start the music download alongside the app. Native audio loads its own stream.
+      try {
+        if (!document.hidden && (window.AudioContext || window.webkitAudioContext) &&
+            localStorage.getItem('village.music') !== 'off' &&
+            localStorage.getItem('village.muted') !== 'true') {
+          const track = document.createElement('link')
+          track.rel = 'preload'
+          track.as = 'fetch'
+          track.crossOrigin = 'anonymous'
+          track.href = '/village-theme.mp3'
+          document.head.append(track)
+        }
+      } catch {
+        // Storage can be disabled. The player will load the track itself.
+      }
+    </script>
     <title>__TITLE__</title>
     <meta name="description" content="__DESCRIPTION__" />
     <meta property="og:title" content="__TITLE__" />

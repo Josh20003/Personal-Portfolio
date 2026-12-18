@@ -7,7 +7,7 @@ const soundtrack = '/village-theme.mp3'
 export function createVillageMusic(initialMix, publish) {
   let mix = initialMix
   let enabled = read('village.music', 'on') !== 'off'
-  let context, gain, source, pauseTimer, media, fadeFrame
+  let context, gain, buffer, source, pauseTimer, media, fadeFrame
   let attempt = 0
   let state = 'off'
   let loading = false
@@ -44,6 +44,7 @@ export function createVillageMusic(initialMix, publish) {
   }
 
   function stopListening() {
+    document.removeEventListener('pointerdown', unlock, true)
     document.removeEventListener('click', unlock, true)
     document.removeEventListener('keydown', unlock, true)
     document.removeEventListener('touchend', unlock, true)
@@ -51,12 +52,16 @@ export function createVillageMusic(initialMix, publish) {
 
   function waitForGesture() {
     report('blocked')
+    document.addEventListener('pointerdown', unlock, true)
     document.addEventListener('click', unlock, true)
     document.addEventListener('keydown', unlock, true)
     document.addEventListener('touchend', unlock, { capture: true, passive: true })
   }
 
   function unlock(event) {
+    // A mouse press activates audio immediately. Touch needs the end of a tap.
+    if (event.type === 'pointerdown' && (event.pointerType !== 'mouse' || event.button !== 0))
+      return
     if (!event.isTrusted || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
     if (['Shift', 'Alt', 'Meta', 'Control', 'Escape'].includes(event.key)) return
     if (event.target.closest?.('[data-music-control]') || !wanted()) return
@@ -64,35 +69,43 @@ export function createVillageMusic(initialMix, publish) {
     if (state === 'blocked') start(false)
   }
 
-  async function play() {
+  // Decoding is allowed while the audio clock is suspended. Whichever finishes
+  // last, loading or browser permission, starts the same loop exactly once.
+  async function prepare() {
+    if (loading || buffer) return
+    loading = true
+    try {
+      const response = await fetch(soundtrack, { signal: request.signal })
+      if (!response.ok) throw new Error('Soundtrack unavailable')
+      buffer = await context.decodeAudioData(await response.arrayBuffer())
+      play()
+    } catch {
+      if (wanted()) {
+        stopListening()
+        report('unavailable')
+        context.suspend().catch(() => {})
+      }
+    } finally {
+      loading = false
+    }
+  }
+
+  function play() {
     if (!wanted() || context.state !== 'running' || state === 'playing') return
     stopListening()
-    if (loading) return report('loading')
-    if (!source) {
-      loading = true
+    if (!buffer) {
       report('loading')
-      try {
-        const response = await fetch(soundtrack, { signal: request.signal })
-        if (!response.ok) throw new Error('Soundtrack unavailable')
-        const buffer = await context.decodeAudioData(await response.arrayBuffer())
-        if (disposed) return
-        source = context.createBufferSource()
-        source.buffer = buffer
-        source.loop = true
-        source.connect(gain)
-        source.start()
-      } catch {
-        if (wanted()) {
-          report('unavailable')
-          context.suspend().catch(() => {})
-        }
-        return
-      } finally {
-        loading = false
-      }
+      prepare()
+      return
     }
-    if (!wanted() || context.state !== 'running') return
-    fade(level(), 0.85)
+    if (!source) {
+      source = context.createBufferSource()
+      source.buffer = buffer
+      source.loop = true
+      source.connect(gain)
+      source.start()
+    }
+    fade(level(), 0.35)
     report('playing')
   }
 
@@ -128,7 +141,7 @@ export function createVillageMusic(initialMix, publish) {
       await media.play()
       if (id !== attempt || !wanted()) return
       if (media.paused) return report('interrupted')
-      fade(level(), 0.85)
+      fade(level(), 0.35)
       report('playing')
     } catch (error) {
       if (id !== attempt || !wanted()) return
@@ -153,7 +166,11 @@ export function createVillageMusic(initialMix, publish) {
         context.onstatechange = stateChanged
         // Construction already asks the browser to start. A suspended clock
         // here must wait for a gesture before we request another start.
-        if (automatic && context.state === 'suspended') return waitForGesture()
+        if (automatic && context.state === 'suspended') {
+          waitForGesture()
+          prepare()
+          return
+        }
       }
       if (context.state === 'running') {
         play()

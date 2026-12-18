@@ -76,20 +76,61 @@ const restricted = base.extend({
   hasTouch: true,
   viewport: { width: 390, height: 844 },
 })
-restricted('the first tap unlocks one player on a phone-sized screen', async ({ page }) => {
-  let requests = 0
-  page.on('request', (r) => {
-    if (r.url().endsWith('/village-theme.mp3')) requests++
+restricted(
+  'the first tap unlocks one preloaded player on a phone-sized screen',
+  async ({ page }) => {
+    await page.addInitScript(() => {
+      const decode = AudioContext.prototype.decodeAudioData
+      AudioContext.prototype.decodeAudioData = async function (...args) {
+        const buffer = await decode.apply(this, args)
+        if (buffer.duration > 60) window.musicClock = this
+        return buffer
+      }
+    })
+    let requests = 0
+    page.on('request', (r) => {
+      if (r.url().endsWith('/village-theme.mp3')) requests++
+    })
+    await page.goto('/')
+    await settings(page).waitFor()
+    await page.waitForFunction(() => window.musicClock)
+    expect(requests).toBe(1)
+    expect(await page.evaluate(() => window.musicClock.state)).toBe('suspended')
+    await settings(page).tap()
+    await expect(music(page)).toHaveAttribute('aria-pressed', 'true')
+    await expect(volume(page)).toHaveValue('50')
+    await volume(page).press('ArrowRight')
+    await expect(volume(page)).toHaveValue('51')
+    expect(requests).toBe(1)
+  },
+)
+
+restricted('music starts on mouse down and respects an earlier opt-out', async ({ page }) => {
+  await page.addInitScript(() => {
+    const start = AudioBufferSourceNode.prototype.start
+    window.musicStarts = 0
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.loop && this.buffer?.duration > 60) window.musicStarts++
+      return start.apply(this, args)
+    }
   })
   await page.goto('/')
   await settings(page).waitFor()
-  expect(requests).toBe(0)
-  await settings(page).tap()
-  await expect(music(page)).toHaveAttribute('aria-pressed', 'true')
-  await expect(volume(page)).toHaveValue('50')
-  await volume(page).press('ArrowRight')
-  await expect(volume(page)).toHaveValue('51')
-  expect(requests).toBe(1)
+  await page.mouse.move(5, 90)
+  await page.mouse.down()
+  await expect.poll(() => page.evaluate(() => window.musicStarts)).toBe(1)
+  await page.mouse.up()
+  await settings(page).click()
+  await music(page).click()
+  await expect(music(page)).toHaveAttribute('aria-pressed', 'false')
+  await page.reload()
+  await settings(page).click()
+  await expect(music(page)).toHaveAttribute('aria-pressed', 'false')
+  expect(
+    await page.evaluate(() =>
+      performance.getEntriesByType('resource').some((r) => r.name.endsWith('/village-theme.mp3')),
+    ),
+  ).toBe(false)
 })
 
 test('native fallback waits for a gesture, stops retrying after denial and recovers on demand', async ({
