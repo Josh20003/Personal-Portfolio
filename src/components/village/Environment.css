@@ -1,0 +1,325 @@
+.environment,
+.environment img,
+.environment svg {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+  image-rendering: pixelated;
+}
+.environment {
+  inset: 0;
+  contain: layout paint;
+}
+.sails {
+  left: 1416px;
+  top: 102px;
+  transform-origin: center;
+  transform: rotate(42deg);
+  animation: mill 18s linear infinite;
+  filter: drop-shadow(2px 3px 0 #32160463);
+}
+@keyframes mill {
+  to {
+    transform: rotate(402deg);
+  }
+}
+.current,
+.cascade,
+.pool {
+  fill: none;
+  stroke: #ddffff;
+  stroke-width: 2;
+}
+.current {
+  stroke-dasharray: 4 29 2 17 3 23;
+  animation: current 2.7s steps(39) infinite;
+  opacity: 0.85;
+}
+.flow-0 {
+  stroke: #92f7ff;
+  animation-duration: 3.4s;
+}
+.flow-2 {
+  stroke: #a9f7ff;
+  animation-duration: 2.2s;
+}
+@keyframes current {
+  to {
+    stroke-dashoffset: -78;
+  }
+}
+.cascade {
+  stroke-width: 3;
+  stroke-dasharray: 9 9 3 12;
+  animation: torrent 0.58s steps(11) infinite;
+}
+.cascade.flow-1 {
+  stroke: #49d2f9;
+  animation-duration: 0.51s;
+}
+.cascade.flow-2 {
+  stroke: #fff;
+  animation-duration: 0.7s;
+}
+@keyframes torrent {
+  to {
+    stroke-dashoffset: -33;
+  }
+}
+.pool {
+  animation: pool 2.8s steps(12) infinite;
+}
+@keyframes pool {
+  0%,
+  100% {
+    transform: translate(-4px, 0) scaleX(0.4);
+    opacity: 0.12;
+  }
+  55% {
+    transform: translate(3px, 3px) scaleX(1.25);
+    opacity: 0.95;
+  }
+  99% {
+    transform: translate(5px, 5px);
+    opacity: 0.12;
+  }
+}
+.foam,
+.spray {
+  fill: #eaffff;
+  animation: froth 0.57s steps(5) infinite alternate;
+}
+@keyframes froth {
+  from {
+    transform: translate(-1px, 2px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translate(2px, -3px);
+    opacity: 1;
+  }
+}
+.spray {
+  animation: splash 0.98s steps(12) infinite;
+}
+@keyframes splash {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(3px, -13px);
+  }
+  100% {
+    transform: translate(7px, 1px);
+    opacity: 0;
+  }
+}
+.ivy {
+  animation: ivy 3.6s steps(6) infinite alternate;
+}
+@keyframes ivy {
+  from {
+    transform: skewX(-5deg);
+  }
+  to {
+    transform: skewX(8deg);
+  }
+}
+.canopy,
+.bud {
+  animation: rustle 3.1s steps(5) infinite alternate;
+}
+@keyframes rustle {
+  from {
+    transform: translate(-1px, 0) skewX(-7deg);
+  }
+  to {
+    transform: translate(2px, 2px) skewX(9deg);
+  }
+}
+.butterfly {
+  animation: meander 12s ease-in-out infinite alternate;
+}
+.butterfly path {
+  animation: flit 0.37s steps(3) infinite alternate;
+}
+@keyframes meander {
+  0% {
+    transform: translate(-24px, 12px);
+  }
+  40% {
+    transform: translate(15px, -26px);
+  }
+  70% {
+    transform: translate(58px, 1px);
+  }
+  100% {
+    transform: translate(86px, -36px);
+  }
+}
+@keyframes flit {
+  to {
+    transform: scaleX(0.25);
+  }
+}
+.world[data-detail='balanced'] :is(.butterfly, .leaf, .mote, .spray, .current.flow-2, .bud),
+.world[data-detail='still'] .environment svg {
+  display: none;
+}
+.world[data-detail='still'] .sails {
+  animation-play-state: paused;
+}
+.world[data-suspended] .environment * {
+  animation-play-state: paused;
+}
+.environment i {
+  position: absolute;
+  pointer-events: none;
+}
+.chimney {
+  left: 239px;
+  top: 512px;
+  width: 15px;
+  height: 17px;
+  box-shadow:
+    -5px 2px #ffedda77,
+    5px -5px #ffedda80;
+  background: #ffeedaab;
+  animation: smoke 4.8s steps(28) infinite;
+}
+@keyframes smoke {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(35px, -105px) scale(2);
+    opacity: 0;
+  }
+}
+.pennant {
+  width: 28px;
+  height: 41px;
+  transform-origin: top;
+  background: url(/hamlet.webp);
+  animation: rustle 2.3s steps(6) infinite alternate;
+}
+.sky-light,
+.rainfall,
+.fog {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition:
+    opacity 1.6s,
+    background-color 1.6s;
+}
+.sky-light {
+  background-color: var(--light, transparent);
+  box-shadow: inset 0 0 145px #17233640;
+}
+.lantern {
+  width: 100px;
+  height: 100px;
+  translate: -50% -50%;
+  background: radial-gradient(#fffbb4 1%, #ffba4ba1 11%, #ff990051 21%, transparent 69%);
+  opacity: var(--glow, 0.05);
+  transition: opacity 3s;
+  animation: lamplight 1.6s steps(6) alternate infinite;
+}
+@keyframes lamplight {
+  to {
+    scale: 0.91;
+  }
+}
+.rainfall,
+.fog {
+  opacity: 0;
+}
+[data-weather='cloudy'] .fog {
+  background: #27395648;
+  opacity: 1;
+}
+[data-weather='mist'] .fog {
+  background:
+    radial-gradient(ellipse at 40% 65%, #a4c5e344, transparent 68%) 0 0/60% 48%,
+    #16254960;
+  opacity: 1;
+  animation: mist 35s linear infinite;
+}
+@keyframes mist {
+  to {
+    background-position: 1003px 0;
+  }
+}
+[data-weather$='rain'] .rainfall {
+  opacity: 0.52;
+  background:
+    linear-gradient(109deg, transparent 44%, #ddf6ffad 45% 49%, transparent 50%) 0 0/36px 47px,
+    linear-gradient(112deg, transparent 48%, #aadaff93 49% 51%, transparent 52%) 0 0/53px 68px,
+    #14274596;
+  animation: shower 0.45s linear infinite;
+  mask-image: repeating-linear-gradient(178deg, black 0px 15px, #0006 18px 27px);
+}
+[data-weather='heavy-rain'] .rainfall {
+  opacity: 0.65;
+  animation-duration: 0.29s;
+}
+@keyframes shower {
+  to {
+    background-position:
+      -36px 94px,
+      -53px 136px;
+  }
+}
+[data-weather$='rain'] :is(.canopy, .ivy, .pennant, .bud) {
+  animation-duration: 0.78s;
+}
+.flock {
+  top: 160px;
+  left: -75px;
+  animation: passage 39s linear infinite;
+}
+.flock i {
+  width: 19px;
+  height: 10px;
+  background: #2c1d27;
+  clip-path: polygon(0 0, 37% 21%, 50% 52%, 70% 16%, 100% 0, 62% 72%, 50% 100%, 31% 63%);
+  animation: wing 0.36s steps(3) infinite alternate;
+}
+.flock i:nth-child(2) {
+  left: 31px;
+  top: 24px;
+  animation-delay: -0.14s;
+}
+.flock i:last-child {
+  top: -13px;
+  left: -29px;
+}
+@keyframes passage {
+  45%,
+  100% {
+    transform: translate(1970px, 153px);
+  }
+}
+@keyframes wing {
+  to {
+    scale: 1 -0.75;
+  }
+}
+.world[data-time='night'] :is(.flock, .butterfly),
+.world[data-detail='balanced'] :is(.flock, .pennant) {
+  display: none;
+}
+.world[data-time='night'] .mote {
+  background: #fafa93;
+  box-shadow: 0 0 12px 4px #dafa53bd;
+}
+.world:is([data-detail='still'], [data-suspended]) :is(.environment *, .weather *) {
+  animation-play-state: paused;
+}

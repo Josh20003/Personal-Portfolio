@@ -22,3 +22,16 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+/output/playwright/
+/test-results/
+/playwright-report/
+
+# Local deployment settings and development data
+/.vercel/
+/ruvector.db
+/ruvector.db-*
+/tmp/
+.env
+.env.*
+!.env.example

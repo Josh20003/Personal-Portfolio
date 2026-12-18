@@ -1,0 +1,210 @@
+.stall-hours {
+  background: #171329;
+  color: #ffe0a1;
+  font-weight: 700;
+  padding: 6px 10px;
+  border: 1px solid #d79548;
+  border-radius: 5px;
+}
+.browse-shop kbd {
+  font: 700 14px var(--pixel);
+  border: 1px solid currentColor;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+@container (max-width:365px) {
+  .dialogue:has(.browse-shop) :is(.secondary, .browse-shop) {
+    float: none;
+    width: 100%;
+    margin-top: 7px;
+  }
+  .dialogue:has(.merchant-face) p {
+    min-height: 0;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .dialogue:has(.merchant-face) .speaker {
+    padding-bottom: 6px;
+    gap: 9px;
+  }
+}
+.item-pixel {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background-image: url('/provisions.png');
+  image-rendering: pixelated;
+}
+#npc-trader {
+  width: 142px;
+  height: 110px;
+  z-index: 412 !important;
+}
+#npc-trader::before {
+  display: none;
+}
+#npc-trader > * {
+  pointer-events: none;
+}
+#npc-trader .greeting {
+  bottom: 100%;
+}
+#npc-trader .sprite,
+.merchant-face {
+  background-image: url('/nico.png');
+  background-size: 800% 800%;
+  image-rendering: pixelated;
+}
+#npc-trader .sprite {
+  position: absolute;
+  width: 64px;
+  height: 57.6px;
+  top: 39px;
+  left: 39px;
+}
+.merchant-face {
+  flex: none;
+  width: 70px;
+  height: 63px;
+  margin-inline: -10px;
+  background-position: 0 0;
+}
+.merchant-face[data-action='rest'] {
+  background-position: 0 var(--pose);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .merchant-face:not([data-action='still']) {
+    animation: merchant-gesture 1.5s steps(8);
+  }
+  .merchant-face[data-action='pay'] {
+    animation:
+      merchant-gesture 0.8s steps(8),
+      merchant-count 1.1s 0.8s steps(8);
+  }
+}
+@keyframes merchant-gesture {
+  from {
+    background-position: 0 var(--pose);
+  }
+  to {
+    background-position: 114.285714% var(--pose);
+  }
+}
+@keyframes merchant-count {
+  from {
+    background-position: 0 var(--count);
+  }
+  to {
+    background-position: 114.285714% var(--count);
+  }
+}
+/* The canopy and counter are cut from their exact positions in the village,
+   keeping the merchant's feet hidden behind the original foreground. */
+.stall-awning,
+.stall-front {
+  position: absolute;
+  inset: 0;
+  background: url('/hamlet.webp') -942px -313px / 1672px 941px;
+}
+.stall-front {
+  clip-path: polygon(0 83%, 100% 66%, 100% 100%, 0 100%);
+}
+.stall-awning {
+  clip-path: polygon(4% 32%, 15% 12%, 80% 2%, 94% 25%, 92% 34%, 27% 46%, 14% 34%);
+  transform-origin: 50% 12%;
+}
+.stall-board {
+  position: absolute;
+  left: 9px;
+  top: 42px;
+  width: 24px;
+  height: 19px;
+  font-size: 18px;
+  background: linear-gradient(#964522, #482023);
+  border: 2px solid #eca442;
+  outline: 2px solid #3a1621;
+  display: grid;
+  place-content: center;
+  rotate: -5deg;
+}
+.stall-board::before {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  left: 3px;
+  top: -12px;
+  background: #56301b;
+  box-shadow: 13px 0 #56301b;
+}
+.stall-goods {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 2px 1px #31131d);
+}
+.stall-goods i {
+  position: absolute;
+  font-size: 18px;
+}
+.stall-goods i:first-child {
+  left: 45px;
+  top: 68px;
+  rotate: 26deg;
+  font-size: 19px;
+}
+.stall-goods i:nth-child(2) {
+  left: 84px;
+  top: 63px;
+}
+.stall-goods i:last-child {
+  left: 97px;
+  top: 60px;
+}
+.stall-dust {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  left: 38px;
+  top: 66px;
+  background: #ffeb8c;
+  box-shadow:
+    59px -6px 0 #fff2a9,
+    75px 11px #ffc356,
+    -20px 14px #fff6b6;
+}
+.world[data-time='sunset'] .stall-board {
+  box-shadow: 0 0 12px 4px #ffb029b3;
+}
+.world[data-time='night'] #npc-trader :is(.stall-board, .stall-goods, .sprite) {
+  filter: brightness(0.67);
+}
+.world[data-time='night'] #npc-trader .stall-dust {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .world:not([data-detail='still'], [data-suspended]) .stall-awning {
+    animation: market-wind 4s ease-in-out infinite;
+  }
+  .world:not([data-detail='still'], [data-suspended]) .stall-dust {
+    animation: market-dust 3.4s steps(12) infinite;
+  }
+}
+@keyframes market-wind {
+  50% {
+    transform: skewX(1deg) scaleY(1.035);
+    filter: brightness(1.055);
+  }
+}
+@keyframes market-dust {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.95;
+  }
+  100% {
+    translate: 6px -19px;
+  }
+}

@@ -1,0 +1,169 @@
+.arcade-room .academy-flame {
+  left: 112px;
+  top: 416px;
+  width: 86px;
+  height: 92px;
+}
+.arcade-room .arcane-spark {
+  width: 6px;
+  height: 7px;
+  background: #fff7a3;
+  filter: drop-shadow(0 0 4px orange);
+}
+.arcade-room .academy-leaf,
+.arc-front,
+.arc-flag {
+  background-image: url('/tavern.webp');
+  background-size: 1672px 941px;
+}
+.arc-flag {
+  top: 78px;
+  width: 51px;
+  height: 112px;
+  clip-path: polygon(0 0, 100% 0, 100% 73%, 50% 100%, 0 73%);
+  transform-origin: 50% top;
+  animation: flag 5s steps(5) infinite alternate;
+}
+@keyframes flag {
+  to {
+    transform: skewX(2deg);
+  }
+}
+.moon-glow {
+  top: 160px;
+  width: 93px;
+  height: 151px;
+  translate: -50% -45%;
+  background: radial-gradient(closest-side, #94cfff60, transparent);
+  animation: lamp-flicker 6s ease-in-out infinite;
+}
+.arcade-room .resident {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.academy-scene .resident,
+.academy-scene .resident .sprite,
+.seat-pose {
+  width: 64px;
+  height: 96px;
+  filter: drop-shadow(1px 2px 1px #2e122975);
+}
+.academy-scene .resident[data-state='sitting'] .sprite,
+.seat-pose {
+  display: none;
+}
+.academy-scene .resident[data-state='sitting'] .seat-pose {
+  display: block;
+  background: url('/seated.png') 0 0/200% 1200%;
+}
+.academy-scene .resident.dog,
+.academy-scene .resident.dog .sprite {
+  width: 114px;
+  height: 95px;
+}
+.academy-scene .resident.alex,
+.academy-scene .resident.alex .sprite {
+  width: 84px;
+  height: 70px;
+}
+.academy-scene .dog:after {
+  bottom: 89%;
+  font-size: 26px;
+}
+.academy-scene .villager:after {
+  bottom: 88%;
+  font-size: 28px;
+}
+.academy-scene .resident:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 5px #ffdf76);
+}
+.desk-host {
+  left: 357px;
+  top: 267px;
+  width: 76px;
+  height: 86px;
+  overflow: hidden;
+}
+.desk-host .sprite {
+  width: 68px;
+  height: 102px;
+  animation: host-blink 5s steps(1) infinite;
+}
+@keyframes host-blink {
+  94% {
+    background-position-x: 10%;
+  }
+  98% {
+    background-position-x: 0;
+  }
+}
+.arcade-room[data-seated] .student-player .sprite {
+  background-image: url('/seated.png') !important;
+  background-size: 200% 1200%;
+  background-position: 0 9.09091% !important;
+}
+.arcade-room .station-sign.scores {
+  font-size: 22px;
+}
+.arcade-room .arc-front {
+  pointer-events: auto;
+}
+.arc-bowl {
+  left: 1139px;
+  top: 450px;
+  width: 51px;
+  height: 18px;
+  border: 4px solid #702236;
+  border-top: 6px solid #f7ad66;
+  background: #c23842;
+  border-radius: 50% 50% 10px 10px;
+  box-shadow: 0 4px #441a24;
+}
+.pool-ball {
+  width: 12px;
+  height: 12px;
+  box-shadow:
+    inset 2px 2px #fff6,
+    0 3px 2px #141317aa;
+  border-radius: 50%;
+  z-index: 497;
+}
+.pool-cue {
+  top: 552px;
+  left: 1396px;
+  width: 94px;
+  height: 4px;
+  background: #ffd895;
+  rotate: -6deg;
+  box-shadow: 0 2px #522629;
+  z-index: 498;
+  animation: cue 7s steps(12) infinite;
+}
+.ball-5 {
+  animation: shot 7s ease-out infinite;
+}
+@keyframes cue {
+  10% {
+    translate: 15px;
+  }
+  14%,
+  64% {
+    translate: -5px;
+  }
+  80% {
+    translate: 0;
+  }
+}
+@keyframes shot {
+  14% {
+    translate: 0;
+  }
+  27% {
+    translate: -123px -8px;
+  }
+  55%,
+  90% {
+    translate: -56px -28px;
+  }
+}

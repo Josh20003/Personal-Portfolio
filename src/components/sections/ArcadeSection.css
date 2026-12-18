@@ -1,7 +1,263 @@
-.arcade-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding: 10px;
+.game-viewport .frame-game {
+  z-index: 3;
+  background:
+    radial-gradient(ellipse at top, #302754aa, transparent),
+    #090e22 url('/constellations.svg') center/470px;
+}
+.frame-game .game {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  align-content: center;
+  padding: 6px 3cqw;
+  grid-template-columns: min(47cqw, 100cqh - 101px, 380px) minmax(0, 350px);
+  gap: 4cqw;
+}
+.frame-game .game .hud {
+  font-size: 1.05rem;
+  line-height: 24px;
+  margin: 0 0 4px;
+}
+.frame-game .screen {
+  border: 2px solid #bb9859;
+  box-shadow:
+    0 0 0 3px #222842,
+    0 0 15px #63ffb022;
+}
+.frame-game .overlay {
+  gap: 7px;
+  text-align: center;
+}
+.frame-game .overlay strong {
+  font-size: clamp(1.2rem, 3.4cqw, 2rem);
+}
+.frame-game .overlay small {
+  color: white;
+}
+.frame-game .game-actions h3 {
+  font: 700 1.45rem var(--pixel);
+  color: #ffde99;
+}
+.frame-game .game-actions p {
+  font-size: clamp(0.8rem, 1.9cqw, 1rem);
+  margin: 0.5rem 0;
+}
+.frame-game .pad,
+.hunt-pad {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+.frame-game .pad button,
+.hunt-pad button {
+  width: clamp(40px, 7cqw, 54px);
+  min-width: 0;
+  height: 42px;
+  min-height: 40px;
+  padding: 0;
+  touch-action: none;
+}
+.frame-game .game-buttons {
+  margin-top: 4px;
+  justify-content: center;
+  gap: 0.45rem;
+}
+.frame-game :is(.primary, .secondary) {
+  font-size: 0.93rem;
+  padding: 5px 13px;
+  min-height: 39px;
+  touch-action: manipulation;
+}
+.playfield {
+  display: grid;
+  grid-template-rows: 32px minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 6px;
+  padding: 4px 8px 10px;
+  outline-offset: -4px;
+}
+.scoreline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: min(100%, 115cqh);
+  font: 700 clamp(0.9rem, 3.4cqw, 1.3rem) var(--pixel);
+  color: #fff2cd;
+}
+.scoreline b {
+  color: var(--gold);
+}
+.playstage {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.playstage canvas,
+.rune-grid {
+  width: min(100cqw, 166cqh);
+  max-height: 100cqh;
+  image-rendering: pixelated;
+  border: 2px solid #d59c50;
+  box-shadow:
+    0 0 0 3px #573c39,
+    0 0 28px #151028;
+  border-radius: 5px;
+}
+.rune-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  gap: clamp(5px, 2cqh, 12px);
+  border: 0;
+  box-shadow: none;
+  width: min(100cqw, 130cqh);
+  height: 100%;
+}
+.rune-grid button {
+  display: grid;
+  place-items: center;
+  border: 2px solid #ba8c54;
+  background: linear-gradient(135deg, #583281, #281940);
+  color: #b196d0;
+  box-shadow: inset 0 0 0 3px #22122f;
+  border-radius: 6px;
+}
+.rune-grid button svg {
+  max-width: 70%;
+  height: min(10cqh, 35px);
+}
+.rune-grid .revealed {
+  animation: flip-rune 0.24s ease;
+  background: radial-gradient(#51317a, #171c50);
+  border-color: #fff08d;
+  color: #ffe78d;
+  filter: drop-shadow(0 0 4px #8c4eea);
+}
+@keyframes flip-rune {
+  from {
+    transform: rotateY(90deg);
+  }
+}
+.round-menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(4px, 2cqh, 12px);
+  background: #0a0e22b8;
+  backdrop-filter: blur(2px);
+  padding: 0.35rem;
+}
+.round-menu strong {
+  font: 700 clamp(1.3rem, 6cqw, 2.25rem) var(--pixel);
+  color: #ffdf88;
+}
+.round-menu p {
+  font-weight: 600;
+  color: white;
+  font-size: clamp(0.87rem, 3.75cqw, 1.09rem);
+  max-width: 32ch;
+  text-wrap: balance;
+  text-shadow: 0 1px 3px #060f20;
+}
+.round-menu select {
+  color: #fff7de;
+  background: #23223d;
+  border: 1px solid #d8aa60;
+  border-radius: 4px;
+  padding: 0.4rem 1rem;
+}
+.playbar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 40px;
+}
+.hunt-pad .left svg {
+  rotate: -90deg;
+}
+.hunt-pad .right svg {
+  rotate: 90deg;
+}
+.hunt-pad .down svg {
+  rotate: 180deg;
+}
+@container (max-height:465px) {
+  .frame-game .game-actions :is(.keyboard, .pace, h3) {
+    display: none;
+  }
+  .frame-game .game-actions p {
+    margin: 0 0 0.4rem;
+  }
+  .frame-game .game {
+    gap: 2cqw;
+  }
+}
+@container (max-width:560px) and (orientation:portrait) {
+  .frame-game .game {
+    grid-template-columns: min(100cqw - 34px, 100cqh - 187px, 340px);
+    gap: 6px;
+    justify-items: center;
+  }
+  .frame-game .cabinet {
+    width: 100%;
+  }
+  .frame-game .game-actions :is(p, h3) {
+    display: none;
+  }
+  .frame-game .game-actions {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+  }
+  .frame-game .game-buttons {
+    min-height: 42px;
+    margin: 0;
+  }
+  .frame-game .pad button,
+  .hunt-pad button {
+    width: 48px;
+  }
+  .frame-game .overlay strong {
+    font-size: 1.18rem;
+  }
+  .hunt-pad {
+    width: 100%;
+  }
+  .playfield {
+    gap: 4px;
+  }
+  .scoreline {
+    font-size: clamp(0.81rem, 4.9cqw, 1.2rem);
+  }
+  .frame-title > svg {
+    display: none;
+  }
+}
+@container (max-height:340px) {
+  .frame-game .game-actions :is(h3, p) {
+    display: none;
+  }
+  .frame-game .overlay strong {
+    font-size: 1.1rem;
+  }
+  .frame-game .game {
+    grid-template-columns: min(45cqw, 100cqh - 85px) minmax(0, 1fr);
+  }
+  .round-menu {
+    flex-flow: row wrap;
+    align-content: center;
+  }
+  .round-menu p {
+    font-size: 0.82rem;
+  }
 }

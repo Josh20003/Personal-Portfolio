@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 200 120" shape-rendering="crispEdges">
+ <defs>
+  <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+   <path d="M0 0h12v1H1v11H0z" fill="#2c5594" opacity=".22"/>
+  </pattern>
+  <radialGradient id="navy"><stop stop-color="#123873"/><stop offset=".62" stop-color="#0c2049"/><stop offset="1" stop-color="#060e22"/></radialGradient>
+  <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#b1faff"/><stop offset=".42" stop-color="#3ae8f7"/><stop offset=".85" stop-color="#2ddbee"/><stop offset="1" stop-color="#95fbff"/></linearGradient>
+  <path id="logic" d="M31 39h26v12h23M31 81h26V69h23m42-9h19V45h28m-28 15v14h28M80 35h28v1h5v2h4v3h4v4h3v5h2v6h1v9h-1v6h-2v4h-3v4h-4v3h-4v2h-5v1H80z"/>
+  <g id="node"><path fill="#d38528" d="M-5-3h2v-2h6v2h2v7H3v1h-6V4h-2z"/><path fill="#ffda54" d="M-4-3h8v6h-8z"/><path fill="#fff8a2" d="M-4-3h7v1h-5v5h-2z"/></g>
+  <path id="spark" fill="#98faff" d="M-1-4h2v3h3v2H1v3h-2V1h-3v-2h3z"/>
+ </defs>
+ <path fill="url(#navy)" d="M0 0h200v120H0z"/><path fill="url(#grid)" d="M0 0h200v120H0z"/>
+ <g fill="none" stroke-linejoin="miter">
+  <use href="#logic" stroke="#32bffc" opacity=".2" stroke-width="5"/>
+  <use href="#logic" stroke="url(#blue)" stroke-width="2.5"/>
+ </g>
+ <use href="#node" x="31" y="39"/><use href="#node" x="31" y="81"/><use href="#node" x="169" y="45"/><use href="#node" x="169" y="74"/>
+ <path fill="#ffe69a" fill-rule="evenodd" d="M88 53h2v-2h9v2h2v14h-2v2h-9v-2h-2zm4 2v10h5V55zm13-1h2v-2h2v-1h4v14h3v4h-12v-4h4v-9h-3z"/>
+ <use href="#spark" x="44" y="60"/><use href="#spark" x="141" y="24"/><use href="#spark" x="61" y="99"/>
+ <path fill="#6febff" d="M150 96h2v2h-2zM61 17h2v2h-2zm96-1h2v2h-2zM37 94h1v1h-1z"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144" shape-rendering="crispEdges"><defs>
+<radialGradient id="hearth"><stop stop-color="#713d43"/><stop offset=".7" stop-color="#40202c"/><stop offset="1" stop-color="#200f20"/></radialGradient>
+<pattern id="embers" width="34" height="31" patternUnits="userSpaceOnUse"><path fill="#fda04a" opacity=".4" d="M7 10h2v2H7zm16 11h1v1h-1z"/></pattern>
+</defs>
+<path fill="url(#hearth)" d="M0 0h320v144H0z"/><path fill="url(#embers)" d="M0 0h320v144H0z"/><path fill="#ffc275" d="M63 55h12v4H63zm4-4h4v12h-4zm175 33h12v4h-12zm4-4h4v12h-4zM88 102h4v4h-4zm136-65h4v4h-4z"/><path fill="#ffe5a7" d="M130 45h8v-9h-6V24h6v10h6v15h-14zm24-4h6V29h-6V18h6v9h6v17h-12z"/><path stroke="#dda668" stroke-width="5" d="m166 69 38-50m-24 51 38-40"/><path fill="#e9b959" d="M110 69h12V58h12v-5h32v6h28v4h16v6z"/><path fill="#a64d35" d="M102 67h116v12h-8v10h-8v9h-12v9h-12v10h-36v-10h-12v-9h-12v-9h-8V79h-8z"/><path fill="#ff8862" d="M110 70h98v11h-8v9h-12v8h-54v-8h-12v-9h-12z"/><path fill="#ffedc6" d="M102 66h116v8H102zm40 39h36v6h-36z"/></svg>

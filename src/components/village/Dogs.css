@@ -1,0 +1,187 @@
+.actor.dog .sprite,
+.pet-portrait .sprite {
+  background-size: 800% 4800%;
+}
+.dog {
+  min-width: 53px;
+  align-content: end;
+}
+.dog .sprite {
+  width: 60px;
+  height: 50px;
+  pointer-events: none;
+}
+.dog.alex .sprite {
+  width: 48px;
+  height: 40px;
+}
+.dog:is(:focus-visible, :hover, [data-selected], [data-near]) .sprite {
+  filter: drop-shadow(0 0 3px #ffdc66) drop-shadow(0 1px 1px #573224);
+}
+.dog:is(:focus-visible, :hover, [data-selected], [data-near]) .greeting {
+  display: block;
+}
+.dog .greeting:before {
+  content: '♥';
+  color: #ff9a8b;
+  margin-right: 5px;
+}
+.dog[data-clip='sleep']:after,
+.dog[data-clip='happy']:after,
+.villager[data-reaction='surprised']:after,
+.villager[data-reaction='fleeing']:after {
+  position: absolute;
+  content: 'zZ';
+  font: 700 19px/1 var(--pixel);
+  color: white;
+  text-shadow:
+    2px 2px #172037,
+    -1px -1px #172037,
+    1px -1px #172037,
+    -1px 1px #172037;
+  bottom: 33px;
+  left: 68%;
+  pointer-events: none;
+}
+.dog[data-clip='happy']:after {
+  content: '♥';
+  color: #ff899d;
+  bottom: 48px;
+}
+.villager[data-reaction='surprised']:after,
+.villager[data-reaction='fleeing']:after {
+  content: '!';
+  color: #ffde77;
+  bottom: 50px;
+  left: 50%;
+  font-size: 26px;
+}
+.villager[data-reaction='fleeing']:after {
+  font-size: 18px;
+}
+.dog:is(:hover, :focus-visible, [data-selected], [data-near]):after {
+  visibility: hidden;
+}
+.bowl {
+  position: absolute;
+  width: 20px;
+  height: 9px;
+  border-radius: 30% 30% 15% 15%;
+  background: #db5543;
+  box-shadow:
+    0 2px 0 2px #572b29,
+    inset 2px -2px #aa3731;
+  pointer-events: none;
+}
+.bowl:before {
+  content: '';
+  position: absolute;
+  inset: -3px 0 4px;
+  border: 2px solid #ffe5be;
+  border-radius: 50%;
+  background: repeating-linear-gradient(90deg, #774226 0 3px, #c28b4d 3px 5px);
+}
+.bowl.alex {
+  background: #77b9d9;
+  box-shadow:
+    0 2px 0 2px #22394d,
+    inset 2px -2px #367b9b;
+}
+.pet-portrait {
+  position: relative;
+  height: 135px;
+  display: grid;
+  place-items: end center;
+  border-radius: 6px;
+  border: 1px solid #45577a;
+  margin-top: 1rem;
+  background:
+    linear-gradient(0deg, #243a35 0 13%, transparent 13%),
+    url(/night.svg) center 72% / cover;
+}
+.pet-portrait:before {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  width: 105px;
+  height: 16px;
+  background: #0e172580;
+  border-radius: 50%;
+}
+.pet-portrait .sprite {
+  width: 144px;
+  height: 120px;
+  background-position-y: var(--row);
+  animation: pet-frames var(--duration) steps(8) infinite;
+}
+.pet-portrait[data-still] .sprite {
+  animation: none;
+}
+.pet-portrait[data-action='pet']:after {
+  content: '♥';
+  position: absolute;
+  top: 14px;
+  left: calc(50% + 50px);
+  font-size: 28px;
+  color: #ff8f9c;
+  text-shadow: 0 3px #652d3b;
+}
+@keyframes pet-frames {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: 114.285714%;
+  }
+}
+.dog-options {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.dog-options .primary {
+  float: none;
+}
+.dog-options button:only-child {
+  min-width: 8rem;
+}
+.dialogue.pet {
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
+}
+.dialogue.pet p {
+  min-height: 3.2em;
+  margin: 1rem 0;
+}
+.dialogue.pet .speaker h2 {
+  font: 700 2rem/1.2 var(--pixel);
+  color: #fff3d2;
+}
+@media (max-width: 44rem) {
+  .actor.dog .sprite {
+    width: 72px;
+    height: 60px;
+  }
+  .actor.dog.alex .sprite {
+    width: 60px;
+    height: 50px;
+  }
+  .dog .greeting {
+    bottom: 64px;
+  }
+  .dog[data-clip='sleep']:after {
+    bottom: 40px;
+  }
+}
+@media (max-width: 23rem) {
+  .dialogue.pet {
+    padding: 1rem;
+  }
+  .dog-options {
+    gap: 0.5rem;
+  }
+  .dog-options button {
+    padding-inline: 0.7rem;
+  }
+}

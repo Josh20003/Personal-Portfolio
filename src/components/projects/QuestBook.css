@@ -1,0 +1,421 @@
+.quest-book {
+  --leather: #17233e;
+  --binding: clamp(1.1rem, 2.2vw, 1.65rem);
+  --margin: clamp(1.2rem, 2.15vw, 2rem);
+  grid-column: 1/-1;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  padding: var(--binding) var(--binding) 0.97rem;
+  background:
+    linear-gradient(90deg, #030b1a88, transparent 4% 96%, #030b1a88),
+    url('/constellations.svg') center/500px,
+    linear-gradient(165deg, #283656, var(--leather) 22% 78%, #213252);
+  border: 2px solid #c18e49;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 0 3px #10182c,
+    inset 0 0 0 4px #94643b,
+    inset 0 0 20px #000b,
+    0 0 0 3px #070c18,
+    0 6px 0 #634127,
+    0 10px 0 #070c18,
+    0 20px 35px #0206129e;
+}
+.quest-book.single {
+  max-width: 33rem;
+  justify-self: center;
+}
+.brass {
+  position: absolute;
+  z-index: 4;
+  width: clamp(50px, 6vw, 80px);
+  height: auto;
+  aspect-ratio: 1;
+  background: url('/journal-corner.svg') center/contain no-repeat;
+  filter: drop-shadow(1px 2px 1px #29120c88);
+  pointer-events: none;
+}
+.top-left {
+  top: -5px;
+  left: -5px;
+}
+.top-right {
+  top: -5px;
+  right: -5px;
+  scale: -1 1;
+}
+.bottom-left {
+  bottom: -5px;
+  left: -5px;
+  scale: 1 -1;
+}
+.bottom-right {
+  bottom: -5px;
+  right: -5px;
+  scale: -1 -1;
+}
+.book-desk {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  perspective: 4800px;
+  isolation: isolate;
+}
+.spread .book-desk {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.book-sheet {
+  position: relative;
+  --from: to left;
+  --edge-shift: -3px;
+  --shape: 4% 19% 15% 3% / 4% 5% 4% 3%;
+  grid-area: 1/1;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  padding: 0 var(--margin) calc(var(--margin) + 2px);
+  border-radius: var(--shape);
+  background:
+    linear-gradient(
+      var(--from),
+      #462714a8,
+      #7e4a2290 1.1%,
+      #ab703743 3%,
+      transparent 7%,
+      #fff9cd42 12%,
+      transparent 23%
+    ),
+    url('/journal-grain.svg'),
+    radial-gradient(ellipse at 50% 43%, #fff6cf 45%, #f9dea3 84%, #d69a56);
+  border: 1px solid #a16b37;
+  box-shadow:
+    inset 0 0 3px 1px #fff1bd,
+    inset 0 0 15px #73411550,
+    var(--edge-shift) 3px #b68047,
+    var(--edge-shift) 5px #f4ce89,
+    calc(2 * var(--edge-shift)) 7px #88552f,
+    calc(2 * var(--edge-shift)) 9px #deb876,
+    calc(2 * var(--edge-shift)) 11px #533421,
+    0 15px 12px #010818c9;
+  transform-origin: right center;
+}
+.book-sheet.recto {
+  grid-column: 2;
+  --from: to right;
+  --edge-shift: 3px;
+  --shape: 19% 4% 3% 15% / 5% 4% 3% 4%;
+  transform-origin: left center;
+}
+.single .book-sheet {
+  --from: to right;
+  --shape: 6px 16px 12px 6px;
+  --edge-shift: 2px;
+  transform-origin: left center;
+}
+.book-sheet.folio-stored {
+  visibility: hidden;
+}
+.book-sheet.folio-active {
+  z-index: 1;
+}
+.book-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 8px 10px 10px;
+  border-radius: var(--shape);
+  border: 1px solid #99582777;
+  pointer-events: none;
+}
+.folio-label {
+  text-align: center;
+  white-space: nowrap;
+  font: 750 0.8rem/1.2 var(--body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: clamp(42px, 3.65vw, 52px);
+  color: #623824;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  padding: 6px 0 1px;
+}
+.folio-label::before,
+.folio-label::after {
+  width: 24%;
+  height: 9px;
+  content: '';
+  background:
+    linear-gradient(90deg, transparent, #965529) left center/calc(100% - 6px) 1px no-repeat,
+    conic-gradient(from 45deg, #805024, #b8833c, #805024) right center/8px 8px no-repeat;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 50%,
+    calc(100% - 4px) 0,
+    100% 50%,
+    calc(100% - 4px) 100%,
+    calc(100% - 8px) 50%,
+    calc(100% - 8px) 100%,
+    0 100%
+  );
+}
+.folio-label::after {
+  scale: -1 1;
+}
+.chapter-index {
+  color: #55301e;
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  justify-items: center;
+}
+.chapter-index ol {
+  list-style: none;
+  width: 90%;
+  margin: 0;
+  padding: 0;
+  max-height: 18rem;
+  overflow: auto;
+}
+.chapter-index button {
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.6rem 0.2rem;
+  min-height: 44px;
+  font-weight: 700;
+  border-bottom: 1px dashed #8e5c2c;
+}
+.chapter-index button span {
+  font-size: 0.84rem;
+}
+.chapter-index button:disabled {
+  opacity: 1;
+  color: #873738;
+}
+.chapter-index button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.chapter-index button:focus-visible {
+  outline-color: #7d3621;
+  outline-offset: -3px;
+}
+.book-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.85rem, 2vw, 1.5rem);
+  margin: 1.65rem auto 0;
+  padding-inline: 1.35rem;
+}
+.book-nav::before,
+.book-nav::after {
+  content: '';
+  height: 7px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #c28d42) center/100% 1px no-repeat;
+}
+.book-nav::after {
+  scale: -1 1;
+}
+.book-nav button {
+  min-width: 9.65rem;
+  min-height: 44px;
+  border: 1px solid #efbe6b;
+  font-weight: 700;
+  font-size: 0.94rem;
+  border-radius: 7px;
+  color: #ffedc2;
+  background: linear-gradient(#8f3940, #582333);
+  box-shadow:
+    inset 0 0 0 2px #40182b,
+    inset 0 0 0 3px #be8855,
+    0 3px 0 #090f1f;
+}
+.book-nav button svg {
+  color: #ffcf73;
+  fill: #cc8541;
+  stroke-width: 1.6;
+}
+.book-nav button:first-child svg {
+  scale: -1 1;
+}
+.book-nav button:disabled {
+  opacity: 1;
+  background: #152138;
+  box-shadow:
+    inset 0 0 0 2px #0c1425,
+    inset 0 0 0 3px #434354;
+  border-color: #716044;
+  color: #a9afc1;
+}
+.book-nav button:disabled svg {
+  color: #aca598;
+  fill: none;
+}
+.book-nav button:hover:not(:disabled) {
+  filter: brightness(1.22);
+}
+.book-nav button:active:not(:disabled) {
+  translate: 0 2px;
+}
+.book-number {
+  text-align: center;
+  color: #ffedc0;
+  font: 700 1.35rem/1.1 var(--pixel);
+  word-spacing: 0.12em;
+}
+@media (max-width: 65rem) {
+  .book-sheet {
+    --edge-shift: -2px;
+  }
+  .book-sheet.recto {
+    --edge-shift: 2px;
+  }
+  .book-nav {
+    margin-top: 1.45rem;
+  }
+}
+@media (max-width: 47.99rem) {
+  .quest-book {
+    --binding: 0.9rem;
+    --margin: 1.1rem;
+  }
+  .book-sheet::before {
+    inset: 6px;
+  }
+  .brass {
+    width: 43px;
+  }
+  .book-nav::before,
+  .book-nav::after {
+    display: none;
+  }
+  .book-nav {
+    padding: 0;
+    gap: 0.55rem;
+    justify-content: space-evenly;
+  }
+  .book-nav button {
+    min-width: 6.5rem;
+    font-size: 0.84rem;
+    gap: 0.2rem;
+  }
+  .book-number {
+    font-size: 1.2rem;
+  }
+  .page-word {
+    display: none;
+  }
+}
+@media (max-width: 27rem) {
+  .quest-book {
+    --binding: 0.69rem;
+    --margin: 0.78rem;
+    border-radius: 12px;
+    padding-bottom: 0.8rem;
+  }
+  .book-sheet::before {
+    inset: 4px;
+  }
+  .book-nav {
+    gap: 0.25rem;
+  }
+  .book-nav button {
+    min-width: 44px;
+    padding: 0 0.7rem;
+  }
+  .book-nav button span {
+    display: none;
+  }
+  .book-number {
+    font-size: 1.16rem;
+  }
+  .folio-label {
+    min-height: 36px;
+    font-size: 0.74rem;
+  }
+  .brass {
+    width: 36px;
+  }
+}
+@media (min-width: 64.01rem) and (max-height: 820px) {
+  .quest-book {
+    --binding: 0.98rem;
+    --margin: 1rem;
+    padding-bottom: 0.66rem;
+  }
+  .folio-label {
+    min-height: 36px;
+  }
+  .book-nav {
+    margin-top: 1.3rem;
+  }
+}
+/* The outgoing sheet lifts over its stationary neighbor. The reverse face
+   follows the same arc from the gutter to the opposite side. */
+.quest-book[data-turn] .book-sheet:not(.folio-stored) {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-turn='forward'].spread .recto.folio-leaving,
+  [data-turn='forward'].spread .verso.folio-active,
+  [data-turn='backward'].spread .verso.folio-leaving,
+  [data-turn='backward'].spread .recto.folio-active,
+  [data-turn='forward'].single .folio-leaving,
+  [data-turn='backward'].single .folio-active {
+    z-index: 2;
+    backface-visibility: hidden;
+    animation: leaf-front 600ms cubic-bezier(0.44, 0.08, 0.32, 1) both;
+  }
+  [data-turn='forward'].spread .verso.folio-active,
+  [data-turn='backward'].spread .recto.folio-active {
+    animation-name: leaf-reverse;
+  }
+  [data-turn='backward'].spread .verso.folio-leaving,
+  [data-turn='backward'].spread .recto.folio-active {
+    --swing: 90deg;
+  }
+  .single[data-turn] .book-sheet:is(.folio-active, .folio-leaving) {
+    animation-name: leaf-single;
+  }
+  [data-turn='backward'].single .folio-active {
+    animation-direction: reverse;
+  }
+}
+/* Each half stops edge-on. Nested 3D card layers never turn through the
+   sheet and expose reversed text, even on compositors that flatten a child. */
+@keyframes leaf-front {
+  from {
+    transform: rotateY(0);
+    animation-timing-function: ease-in;
+  }
+  50%,
+  to {
+    transform: rotateY(var(--swing, -90deg));
+    visibility: hidden;
+  }
+}
+@keyframes leaf-reverse {
+  from,
+  50% {
+    transform: rotateY(calc(-1 * var(--swing, -90deg)));
+    visibility: hidden;
+    animation-timing-function: ease-out;
+  }
+  to {
+    transform: rotateY(0);
+    visibility: visible;
+  }
+}
+@keyframes leaf-single {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(-90deg);
+    visibility: hidden;
+  }
+}

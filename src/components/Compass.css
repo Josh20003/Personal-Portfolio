@@ -1,0 +1,61 @@
+.compass-ring {
+  pointer-events: none;
+  position: absolute;
+  opacity: 0;
+  margin: -13px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #ffe9a2;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #12233c,
+    inset 0 0 6px #fff3b7;
+  z-index: 100;
+  background: radial-gradient(circle, #fff6ad80, transparent 67%);
+}
+.compass-ring:before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  rotate: 45deg;
+  background: #ffe793;
+  box-shadow:
+    0 17px #ffc853,
+    0 -17px #fffeb0,
+    17px 0 #ffc853,
+    -17px 0 #fffeb0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .explore,
+  .explore .map-window {
+    cursor: var(--aim-default);
+  }
+  .explore :is(button, summary, a),
+  .explore #world-settings label {
+    cursor: var(--aim-link);
+  }
+  .explore :is(p, dd, li, h1, h2, h3, code, pre, [contenteditable]) {
+    cursor: text;
+  }
+  .explore .house {
+    cursor: var(--aim-house);
+  }
+  .explore :is(.villager, .elder, .desk-host) {
+    cursor: var(--aim-speech);
+  }
+  .explore .dog {
+    cursor: var(--aim-friend);
+  }
+  .explore .academy-scene [data-exhibit] {
+    cursor: var(--aim-default);
+  }
+  .explore .chart-window:active {
+    cursor: var(--aim-drag);
+  }
+  .explore button:disabled {
+    cursor: var(--aim-disabled);
+  }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66">
+  <defs>
+    <linearGradient id="metal" x2=".48" y2=".5">
+      <stop stop-color="#fff5b2"/><stop offset=".18" stop-color="#efb757"/><stop offset=".32" stop-color="#aa612c"/><stop offset=".55" stop-color="#ffe194"/><stop offset=".75" stop-color="#b07134"/><stop offset="1" stop-color="#61381e"/>
+    </linearGradient>
+  </defs>
+  <path d="M2 61V10l8-8h51l-7 8H35l-4 4H19l-5 5v12l-4 4v19z" stroke="#271824" stroke-width="3" fill="url(#metal)"/>
+  <path d="M3 59V10l7-7h49M13 25v-7l5-5h7" fill="none" stroke="#ffea9b" stroke-width="2"/>
+  <path d="M6 48V32l3-3V12l3-3h17l3-3h16" stroke="#73401f" fill="none" stroke-width="2"/>
+  <path d="m13 5 8 8-8 8-8-8z" fill="#56311f" stroke="#f3bf58" stroke-width="1.5"/>
+  <path d="m13 8 5 5-5 5-5-5z" fill="#c04438"/><path d="m13 8 5 5H8z" fill="#ff9261"/>
+  <path fill="#fff2ad" d="M11 11h3v2h-3zM5 35h2v7H5zM35 5h7v2h-7z"/>
+  <g fill="#5b351e" stroke="#ffdb84"><circle cx="24" cy="9" r="2.5"/><circle cx="9" cy="24" r="2.5"/></g>
+</svg>

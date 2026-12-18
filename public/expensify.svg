@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" shape-rendering="crispEdges">
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#21635d"/><stop offset="1" stop-color="#051e2e"/></radialGradient>
+    <pattern id="stars" width="29" height="24" patternUnits="userSpaceOnUse">
+      <path fill="#70d3b3" opacity=".45" d="M3 9h1v1H3zm17 9h2v2h-2z"/>
+    </pattern>
+    <g id="coin">
+      <path fill="#522237" d="M0 2h3V0h17v2h3v6h-3v2H3V8H0z"/>
+      <path fill="#cc641d" d="M1 3h21v4H1zm3 4h15v2H4z"/>
+      <path fill="#ffbd37" d="M2 2h19v3H2zm3 3h3v3H5zm5 0h2v3h-2zm7 0h2v3h-2z"/>
+      <path fill="#fff599" d="M4 1h15v2H4zm-2 2h4v1H2z"/>
+    </g>
+    <path id="spark" d="M-1-4h2v3h3v2H1v3h-2V1h-3v-2h3z" fill="#fef5a1"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h200v120H0z"/><path fill="url(#stars)" d="M0 0h200v120H0z"/>
+  <path fill="#071523" d="M47 91h110v5H47zM58 32h4v-5h51v4h5v60H58z"/>
+  <path fill="#e3af59" d="M61 33h4v-3h46v3h4v56H61z"/>
+  <path fill="#865037" d="M62 83h51v5H62z"/>
+  <path fill="#fff1b0" d="M65 82h46v4H65z"/>
+  <path fill="#0c4848" d="M61 32h52v48H61z"/>
+  <path fill="#4cbd8d" d="M62 32h50v44H62z"/>
+  <path fill="#158477" d="M65 35h44v41H65z"/>
+  <path fill="#113444" d="M70 32h4v48h-4z"/>
+  <path fill="#fbd476" d="M57 40h10v4H57zm0 14h10v4H57zm0 14h10v4H57z"/>
+  <path fill="#b08155" d="M82 26h43v45h-4v4h-5v-4h-6v4h-6v-4h-6v4h-6v-4H82z"/>
+  <path fill="#fff3c4" d="M80 23h43v45h-5v4h-4v-4h-7v4h-5v-4h-6v4h-5v-4h-6v4h-5z"/>
+  <path fill="#d4ab6c" d="M83 25h3v40h-3zm6 5h25v2H89zm0 29h25v2H89z"/>
+  <path fill="#328474" d="M89 40h13v3H89zm0 6h17v3H89zm0 6h10v3H89zm21-12h5v3h-5zm0 6h5v3h-5zm0 6h5v3h-5z"/>
+  <use href="#coin" x="128" y="83"/><use href="#coin" x="128" y="77"/><use href="#coin" x="128" y="71"/>
+  <use href="#coin" x="128" y="65"/><use href="#coin" x="128" y="59"/><use href="#coin" x="108" y="86"/>
+  <use href="#coin" x="108" y="80"/><use href="#coin" x="48" y="85"/><use href="#coin" x="48" y="79"/>
+  <use href="#spark" x="42" y="49"/><use href="#spark" x="144" y="40"/><use href="#spark" x="162" y="72"/>
+</svg>

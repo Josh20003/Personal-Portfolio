@@ -1,0 +1,36 @@
+export const destinations = [
+  {
+    id: 'about',
+    name: 'About',
+    title: 'Character profile',
+    color: 'yellow',
+    height: 304,
+    icon: 'user',
+  },
+  {
+    id: 'projects',
+    name: 'Projects',
+    title: 'Quest journal',
+    color: 'red',
+    height: 279,
+    icon: 'book',
+  },
+  { id: 'skills', name: 'Skills', title: 'Skill tree', color: 'blue', height: 234, icon: 'shield' },
+  {
+    id: 'arcade',
+    name: 'Arcade',
+    worldName: 'Bar',
+    title: 'Snake arcade',
+    color: 'green',
+    height: 255,
+    icon: 'game',
+  },
+  {
+    id: 'contact',
+    name: 'Contact',
+    title: 'Get in touch',
+    color: 'purple',
+    height: 304,
+    icon: 'mail',
+  },
+]

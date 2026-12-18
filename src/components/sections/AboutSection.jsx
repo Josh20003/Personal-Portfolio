@@ -1,56 +1,62 @@
-import React from 'react';
-import './AboutSection.css';
+import { about as profile } from '../../data/profile'
+import { safeLink } from '../../utils/links'
+import Icon from '../Icon'
+import './AboutSection.css'
 
-const AboutSection = () => {
-    return (
-        <div className="about-section">
-            <div className="command-line">
-                <span className="prompt">▶</span> <span className="command">PLAYER.identify()</span>
-            </div>
-            <div className="output">
-                <span className="return-arrow">↳</span> Full Stack Developer
-            </div>
-
-            <div className="command-line">
-                <span className="prompt">▶</span> <span className="command">PLAYER.loadSkills()</span>
-            </div>
-            <div className="output">
-                <span className="return-arrow">↳</span> React | TypeScript | Node.js | Python
-            </div>
-
-            <div className="command-line">
-                <span className="prompt">▶</span> <span className="command">PLAYER.getQuest()</span>
-            </div>
-            <div className="output">
-                <span className="return-arrow">↳</span> Building things that matter_
-            </div>
-
-            <div className="cursor-line">
-                <span className="prompt">▶</span> <span className="cursor cursor-blink">█</span>
-            </div>
-
-            <div className="stats-container">
-                <div className="stat-row">
-                    <span className="stat-label">HP</span>
-                    <div className="stat-bar hp-bar">
-                        {Array.from({ length: 10 }).map((_, i) => <div key={i} className="block active"></div>)}
-                    </div>
-                </div>
-                <div className="stat-row">
-                    <span className="stat-label">MP</span>
-                    <div className="stat-bar mp-bar">
-                        {Array.from({ length: 10 }).map((_, i) => <div key={i} className={`block ${i < 7 ? 'active' : ''}`}></div>)}
-                    </div>
-                </div>
-                <div className="stat-row">
-                    <span className="stat-label">XP</span>
-                    <div className="stat-bar xp-bar">
-                        {Array.from({ length: 10 }).map((_, i) => <div key={i} className={`block ${i < 8 ? 'active' : ''}`}></div>)}
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-};
-
-export default AboutSection;
+export default function AboutSection() {
+  const { name, headline, intro, interests, education, goals, location, training, resume } = profile
+  const fields = [
+    ['Education', education, 'book'],
+    ['Specialization', profile.specialty, 'sword'],
+    ['Interests', interests, 'star'],
+    ['Experience', profile.experience],
+    ['Achievements', profile.achievements],
+    ['Career goals', goals],
+    ['Location', location],
+    ['Training', training],
+  ]
+  return (
+    <div className="profile panel">
+      <div className="portrait">
+        <img loading="lazy" width="106" height="207" alt="" src="/character.webp" />
+      </div>
+      <div>
+        <h3>{name}</h3>
+        <strong>{headline}</strong>
+        <p>{intro}</p>
+      </div>
+      <dl>
+        {fields.map(
+          ([label, value, icon]) =>
+            value?.length > 0 && (
+              <div key={label}>
+                <dt>
+                  {icon && <Icon name={icon} size={17} />}
+                  {label}
+                </dt>
+                <dd>
+                  {Array.isArray(value) ? (
+                    <ul className="profile-interests">
+                      {value.map((interest) => (
+                        <li key={interest.name}>
+                          <Icon name={interest.icon} size={16} />
+                          {interest.name}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    value
+                  )}
+                </dd>
+              </div>
+            ),
+        )}
+      </dl>
+      {safeLink(resume, true) && (
+        <a className="secondary" href={resume} download>
+          Download résumé
+        </a>
+      )}
+    </div>
+  )
+}

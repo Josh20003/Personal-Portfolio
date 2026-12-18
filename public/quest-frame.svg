@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+ <defs>
+  <linearGradient id="flute">
+   <stop stop-color="#351524"/><stop offset=".1" stop-color="#4a1b0b"/><stop offset=".18" stop-color="#a35416"/>
+   <stop offset=".29" stop-color="#ffb53b"/><stop offset=".41" stop-color="#ffde6c"/>
+   <stop offset=".49" stop-color="#ffe884"/><stop offset=".52" stop-color="#db7615"/>
+   <stop offset=".71" stop-color="#ffa12c"/><stop offset=".8" stop-color="#ffdf60"/>
+   <stop offset=".84" stop-color="#fff59c"/><stop offset=".9" stop-color="#a04717"/><stop offset="1" stop-color="#41141b"/>
+  </linearGradient>
+  <g id="side">
+   <path fill="url(#flute)" d="M0 8h10v48H0z"/>
+   <path fill="#ffdd70" d="M3 14h1v6H3zm4 16h1v5H7zM2 40h1v4H2z"/>
+   <path fill="#a44913" d="M5 12h1v4H5zM2 28h1v4H2zm3 6h1v6H5z"/>
+  </g>
+  <clipPath id="joint"><path d="M0 0h11v11H0z"/></clipPath>
+  <g id="corner" clip-path="url(#joint)">
+   <path fill="#30101b" d="M0 6h2V4h2V2h2V0h10v10h-5v2h-1v4H0z"/>
+   <path fill="#974313" d="M1 7h2V5h2V3h2V1h9v8h-5v2H9v5H1z"/>
+   <path fill="#f29019" d="M2 8h1V6h3V4h2V2h7v6h-5v2H8v5H2z"/>
+   <path fill="#ffda55" d="M3 8h2V6h2V4h6v1H9v2H7v2H5v5H3z"/>
+   <path fill="#fff4a4" d="M4 7h2V5h2V4h3v1H9v2H7v2H5v2H4z"/>
+   <path fill="#9e4b1c" d="M4 12h2V9h2V7h2V5h3v2h-2v2H9v2H7v2H4z"/>
+   <path fill="#ffe984" d="M7 13h1v-3h2V8h3v1h-2v2H9v2z"/>
+  </g>
+ </defs>
+ <use href="#side"/><use href="#side" transform="translate(64) scale(-1 1)"/>
+ <use href="#side" transform="rotate(90 32 32)"/><use href="#side" transform="rotate(-90 32 32)"/>
+ <use href="#corner"/><use href="#corner" transform="rotate(90 32 32)"/>
+ <use href="#corner" transform="rotate(180 32 32)"/><use href="#corner" transform="rotate(270 32 32)"/>
+</svg>

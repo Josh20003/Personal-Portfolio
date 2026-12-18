@@ -1,126 +1,205 @@
-/**
- * SoundManager — Synthesized RPG sound effects using the Web Audio API.
- * No external audio files needed. Each sound is generated procedurally
- * with oscillators, giving that classic 8-bit / retro RPG feel.
- */
+import { read, save } from './storage'
 
-let audioCtx = null;
+import { villageSounds, hearthSounds, dungeonSounds } from './ambience'
 
-function getCtx() {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+let context
+let ambience
+let ambienceRequest = 0
+
+export function stopAmbience() {
+  ambienceRequest++
+  if (!ambience) return
+  ambience.source.stop()
+  ambience.source.disconnect()
+  ambience.gain.disconnect()
+  ambience = undefined
+}
+export async function startAmbience(house, weather = 'sunny') {
+  const indoors = house || weather
+  if (ambience?.indoors === indoors) return true
+  stopAmbience()
+  const request = ambienceRequest
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext
+    if (!Audio || document.hidden) return false
+    context ??= new Audio()
+    if (context.state === 'suspended') await context.resume()
+    if (request !== ambienceRequest || context?.state !== 'running' || document.hidden) return false
+    const source = context.createBufferSource()
+    const gain = context.createGain()
+    source.buffer =
+      house === 'dungeon'
+        ? dungeonSounds(context)
+        : house
+          ? hearthSounds(context, house === 'arcade')
+          : villageSounds(context, weather)
+    source.loop = true
+    gain.gain.value = muted ? 0 : volume * ambientLevel
+    source.connect(gain).connect(context.destination)
+    source.start()
+    ambience = { source, gain, indoors }
+    return true
+  } catch {
+    return false
   }
-  // Resume if suspended (browser autoplay policy)
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
+}
+let generation = 0
+let enabled = read('village.sfx', 'on') === 'on'
+const stored = Number(read('village.volume', '.4'))
+let volume = stored >= 0 && stored <= 1 ? stored : 0.4
+const level = (key) => Math.min(1, Math.max(0, Number(read('village.' + key, '1')) || 0))
+let ambientLevel = level('ambience'),
+  effectsLevel = level('effects'),
+  muted = read('village.muted', 'false') === 'true'
+const tones = {
+  shelf: [196, 294, 392],
+  bookClose: [158, 98],
+  slash: [290, 110],
+  spell: [440, 700, 1050],
+  arrow: [950, 410],
+  dodge: [310, 200],
+  impact: [148, 92],
+  xp: [570, 720],
+  loot: [660, 988],
+  quest: [532, 675, 808, 1024],
+  level: [392, 523, 659, 784, 1047],
+  boss: [98, 73, 59],
+  victory: [392, 523, 659, 784, 659, 784, 1047],
+  select: [600, 900],
+  step: [125],
+  wood: [165],
+  book: [290, 365],
+  crystal: [523, 659, 784, 1047],
+  pet: [410, 550],
+  confirm: [880, 1175],
+  eat: [523, 659, 784],
+  over: [400, 350, 280, 200],
+}
+const voices = new Set()
+
+export const preferences = () => ({ enabled, volume, muted, ambientLevel, effectsLevel })
+
+function silence() {
+  generation++
+  for (const voice of voices) voice.stop()
+  voices.clear()
+}
+
+export function setEffects(value) {
+  enabled = value
+  save('village.sfx', enabled ? 'on' : 'off')
+  if (enabled) play('confirm')
+  else silence()
+}
+
+function syncLevels() {
+  if (ambience)
+    ambience.gain.gain.setTargetAtTime(muted ? 0 : volume * ambientLevel, context.currentTime, 0.02)
+  if (muted || !volume || !effectsLevel) silence()
+}
+export function setMix(key, value) {
+  if (key === 'muted') muted = value
+  else if (key === 'ambience') ambientLevel = value
+  else effectsLevel = value
+  save('village.' + key, String(value))
+  syncLevels()
+}
+
+export function setVolume(value) {
+  volume = value
+  syncLevels()
+  save('village.volume', value)
+}
+
+let nextStep = 0
+export async function play(effect) {
+  if (effect === 'step') {
+    if (performance.now() < nextStep) return
+    nextStep = performance.now() + 135
   }
-  return audioCtx;
+  const Audio = window.AudioContext || window.webkitAudioContext
+  if (muted || !effectsLevel || !enabled || !Audio || !volume || document.hidden) return
+  try {
+    const step = effect === 'step' || effect === 'wood'
+    if (step && voices.size) return
+    silence()
+    const request = generation
+    context ??= new Audio()
+    if (context.state === 'suspended') await context.resume()
+    if (request !== generation || context.state !== 'running') return
+    const start = context.currentTime
+    if (effect === 'page' || effect === 'bookOpen') {
+      // A short, filtered rustle with a second, softer peak as the leaf settles.
+      const duration = effect === 'page' ? 0.32 : 0.48
+      const buffer = context.createBuffer(
+        1,
+        Math.ceil(context.sampleRate * duration),
+        context.sampleRate,
+      )
+      const samples = buffer.getChannelData(0)
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
+      const source = context.createBufferSource()
+      const filter = context.createBiquadFilter()
+      const gain = context.createGain()
+      const amount = effectsLevel * volume * 0.095
+      source.buffer = buffer
+      filter.type = 'bandpass'
+      filter.frequency.setValueAtTime(2400, start)
+      filter.frequency.exponentialRampToValueAtTime(580, start + duration)
+      gain.gain.setValueCurveAtTime(
+        new Float32Array([0, amount, amount * 0.28, amount * 0.55, 0]),
+        start,
+        duration,
+      )
+      source.connect(filter).connect(gain).connect(context.destination)
+      voices.add(source)
+      source.onended = () => {
+        voices.delete(source)
+        source.disconnect()
+        filter.disconnect()
+        gain.disconnect()
+      }
+      source.start(start)
+      return
+    }
+    tones[effect].forEach((frequency, index) => {
+      const at = start + index * 0.075
+      const oscillator = context.createOscillator()
+      const gain = context.createGain()
+      oscillator.type =
+        step || ['shelf', 'book', 'bookClose', 'pet', 'crystal'].includes(effect)
+          ? 'triangle'
+          : 'square'
+      oscillator.frequency.value = frequency
+      if (effect === 'wood') {
+        oscillator.frequency.setValueAtTime(frequency, at)
+        oscillator.frequency.exponentialRampToValueAtTime(68, at + 0.045)
+      }
+      if (effect === 'pet') {
+        oscillator.frequency.setValueAtTime(frequency, at)
+        oscillator.frequency.exponentialRampToValueAtTime(frequency * 1.35, at + 0.033)
+        oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.7, at + 0.092)
+      }
+      gain.gain.setValueAtTime(effectsLevel * volume * (step ? 0.055 : 0.085), at)
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.09)
+      oscillator.connect(gain).connect(context.destination)
+      voices.add(oscillator)
+      oscillator.onended = () => {
+        voices.delete(oscillator)
+        oscillator.disconnect()
+        gain.disconnect()
+      }
+      oscillator.start(at)
+      oscillator.stop(at + 0.1)
+    })
+  } catch {
+    /* Effects are optional on browsers with restricted audio. */
+  }
 }
 
-/**
- * Quick 8-bit "blip" — menu select / house click sound.
- * Two rapid ascending square-wave tones.
- */
-export function playMenuSelect() {
-  const ctx = getCtx();
-  const now = ctx.currentTime;
-
-  const masterGain = ctx.createGain();
-  masterGain.gain.setValueAtTime(0.15, now);
-  masterGain.connect(ctx.destination);
-
-  // First tone — low blip
-  const osc1 = ctx.createOscillator();
-  const gain1 = ctx.createGain();
-  osc1.type = 'square';
-  osc1.frequency.setValueAtTime(600, now);
-  osc1.frequency.linearRampToValueAtTime(900, now + 0.06);
-  gain1.gain.setValueAtTime(0.6, now);
-  gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
-  osc1.connect(gain1).connect(masterGain);
-  osc1.start(now);
-  osc1.stop(now + 0.1);
-
-  // Second tone — higher blip
-  const osc2 = ctx.createOscillator();
-  const gain2 = ctx.createGain();
-  osc2.type = 'square';
-  osc2.frequency.setValueAtTime(900, now + 0.06);
-  osc2.frequency.linearRampToValueAtTime(1200, now + 0.12);
-  gain2.gain.setValueAtTime(0, now);
-  gain2.gain.setValueAtTime(0.5, now + 0.06);
-  gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
-  osc2.connect(gain2).connect(masterGain);
-  osc2.start(now + 0.06);
-  osc2.stop(now + 0.18);
-}
-
-/**
- * Rising two-tone confirm chime — button press / action confirm.
- * Classic RPG "ding-ding!" confirmation.
- */
-export function playConfirm() {
-  const ctx = getCtx();
-  const now = ctx.currentTime;
-
-  const masterGain = ctx.createGain();
-  masterGain.gain.setValueAtTime(0.12, now);
-  masterGain.connect(ctx.destination);
-
-  // Tone 1
-  const osc1 = ctx.createOscillator();
-  const gain1 = ctx.createGain();
-  osc1.type = 'square';
-  osc1.frequency.setValueAtTime(880, now);
-  gain1.gain.setValueAtTime(0.6, now);
-  gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-  osc1.connect(gain1).connect(masterGain);
-  osc1.start(now);
-  osc1.stop(now + 0.12);
-
-  // Tone 2 — higher, slightly delayed
-  const osc2 = ctx.createOscillator();
-  const gain2 = ctx.createGain();
-  osc2.type = 'square';
-  osc2.frequency.setValueAtTime(1175, now + 0.1); // D6
-  gain2.gain.setValueAtTime(0, now);
-  gain2.gain.setValueAtTime(0.5, now + 0.1);
-  gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
-  osc2.connect(gain2).connect(masterGain);
-  osc2.start(now + 0.1);
-  osc2.stop(now + 0.3);
-}
-
-/**
- * Soft sweep / whoosh — navigation / scroll transition.
- * A filtered sawtooth sweep that sounds like page turning.
- */
-export function playNavigate() {
-  const ctx = getCtx();
-  const now = ctx.currentTime;
-
-  const masterGain = ctx.createGain();
-  masterGain.gain.setValueAtTime(0.08, now);
-  masterGain.connect(ctx.destination);
-
-  // Noise-like sweep using a sawtooth oscillator through a bandpass filter
-  const osc = ctx.createOscillator();
-  const filter = ctx.createBiquadFilter();
-  const gain = ctx.createGain();
-
-  osc.type = 'sawtooth';
-  osc.frequency.setValueAtTime(200, now);
-  osc.frequency.exponentialRampToValueAtTime(800, now + 0.15);
-
-  filter.type = 'bandpass';
-  filter.frequency.setValueAtTime(600, now);
-  filter.frequency.exponentialRampToValueAtTime(2000, now + 0.15);
-  filter.Q.setValueAtTime(2, now);
-
-  gain.gain.setValueAtTime(0.5, now);
-  gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
-
-  osc.connect(filter).connect(gain).connect(masterGain);
-  osc.start(now);
-  osc.stop(now + 0.25);
+export function releaseAudio() {
+  stopAmbience()
+  silence()
+  context?.close().catch(() => {})
+  context = undefined
 }

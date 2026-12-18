@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" shape-rendering="crispEdges">
+ <defs>
+  <linearGradient id="bevel" x2=".26" y2="1">
+   <stop stop-color="#fff8a1"/><stop offset=".26" stop-color="#ef9c1f"/><stop offset=".54" stop-color="#ffe87b"/><stop offset=".7" stop-color="#a34d11"/><stop offset=".94" stop-color="#ffde46"/>
+  </linearGradient>
+  <radialGradient id="garnet" cx=".45" cy=".26" r=".74">
+    <stop stop-color="#ed0d48"/><stop offset=".6" stop-color="#af002a"/><stop offset="1" stop-color="#540522"/>
+  </radialGradient>
+ </defs>
+ <path d="M20 0 40 20 20 40 0 20Z" fill="#27101b"/>
+ <path d="M20 1 39 20 20 39 1 20Z" fill="url(#bevel)"/>
+ <path d="M20 3 37 20 20 37 3 20Z" fill="#601d23"/>
+ <path fill="#fff4a5" d="M3 20 20 2v1L4 20zm17 15 16-15h1L20 38z"/>
+ <path d="M20 4 36 20 20 36 4 20Z" fill="url(#garnet)"/>
+ <path fill="#ff2751" opacity=".55" d="M20 4 4 20l16-4z"/>
+ <path fill="#740022" opacity=".56" d="M20 4v12l16 4zm0 32V24L4 20z"/>
+ <path fill="#ff1340" opacity=".32" d="M36 20 20 36V24z"/>
+ <path fill="#fff1a3" d="M19 2h2v2h-2zM3 19h2v2H3zM8 13h2v2H8zm21 15h2v2h-2z"/>
+ <path fill="#ff5073" d="M13 11h2V9h2V8h1v3h-2v2h-3z"/>
+</svg>

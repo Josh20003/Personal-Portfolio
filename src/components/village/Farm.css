@@ -1,0 +1,132 @@
+.farm-field {
+  position: absolute;
+  left: 1370px;
+  top: 370px;
+  pointer-events: none;
+  image-rendering: pixelated;
+  max-width: none;
+}
+.world #npc-farmer[data-work] .sprite {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 88px;
+  height: 80.667px;
+  background-image: url(/pip-work.png) !important;
+  background-size: 800% 3600%;
+  pointer-events: none;
+}
+.farm-controls {
+  position: absolute;
+  inset: 9px auto auto 9px;
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 18px);
+}
+.farm-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 5px 10px;
+  color: #ffedc6;
+  background: linear-gradient(#302037, #171329);
+  border: 2px solid #efb752;
+  box-shadow:
+    0 0 0 2px #231026,
+    inset 0 0 0 2px #62402c,
+    0 3px #301923;
+  border-radius: 6px;
+  font: 700 clamp(12px, 1.75cqw, 16px) var(--pixel);
+}
+.farm-controls button:enabled:hover {
+  color: #ffdc70;
+  border-color: #fff3b5;
+}
+.farm-controls button:disabled {
+  opacity: 1;
+  color: #eadcbe;
+}
+.farm-controls svg,
+.harvest-card svg {
+  color: #ffcd5b;
+}
+.farm-controls kbd {
+  color: #2b1524;
+  background: #ffd26c;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.farm-controls .farm-award {
+  font: 600 13px var(--body);
+}
+.farm-award strong {
+  display: block;
+  color: var(--gold);
+}
+.farm-dialog .harvest-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: linear-gradient(120deg, #1d2940, #0b1326);
+  border: 1px solid #856641;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+}
+.harvest-card strong {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #ffdda0;
+  font: 700 16px var(--pixel);
+}
+.harvest-card small {
+  color: #ffd67b;
+  font-size: 13px;
+}
+.harvest-card .primary svg {
+  color: inherit;
+}
+.harvest-card .primary {
+  width: 100%;
+  min-height: 40px;
+}
+.dialogue.farm-dialog p {
+  min-height: 0;
+  margin: 12px 0;
+}
+.farm-dialog > .secondary {
+  float: right;
+  min-height: 36px;
+}
+@container (max-width:480px) {
+  .farm-controls button {
+    min-height: 36px;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .farm-dialog .speaker {
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+  .farm-dialog .speaker .sprite {
+    width: 32px;
+    height: 48px;
+  }
+  .farm-dialog .speaker h2 {
+    font-size: 20px;
+  }
+  .farm-dialog .harvest-card {
+    padding: 9px;
+  }
+  .dialogue.farm-dialog p {
+    font-size: 14px;
+  }
+}
