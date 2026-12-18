@@ -30,7 +30,6 @@ function command(input) {
         profile.headline,
         profile.location,
         profile.email,
-        profile.phone,
         profile.github,
         profile.linkedin,
       ]

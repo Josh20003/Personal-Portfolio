@@ -31,7 +31,6 @@ export const profile = {
   graduation: 'June 2027',
   intro: `I am ${name}, an Information Technology student at ${education} with an interest in building web applications and Android experiences. I enjoy developing practical software solutions, exploring modern technologies, and continuously improving my technical skills. I am also interested in cybersecurity and cloud computing, particularly in understanding how to build secure, reliable, and scalable applications.`,
   location: 'Minglanilla, Cebu, Philippines',
-  phone: '+639661993086',
   email: 'johnjoshmenez@gmail.com',
   github: 'https://github.com/Josh20003',
   linkedin: 'https://www.linkedin.com/in/joshmenez/',

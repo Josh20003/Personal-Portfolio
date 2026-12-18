@@ -292,7 +292,10 @@ test('terminal commands, history, escaping, focus containment and return', async
     if (text === 'about') await expect(log.locator('p').last()).toContainText(about.education)
     if (text === 'education')
       await expect(log.locator('p').last()).toContainText(profile.graduation)
-    if (text === 'contact') await expect(log.locator('p').last()).toContainText(profile.linkedin)
+    if (text === 'contact') {
+      await expect(log.locator('p').last()).toContainText(profile.linkedin)
+      await expect(log.locator('p').last()).not.toHaveText(/\+\d{7,}/)
+    }
   }
   await expect(log.locator('img')).toHaveCount(0)
   await input.fill('draft')
@@ -348,7 +351,9 @@ test('contact destinations, copy success and blocked-clipboard fallback', async 
   await page.goto('/#contact')
   await expect(page.locator('#contact')).toContainText(profile.name)
   await expect(page.locator('#contact')).toContainText(profile.location)
-  await expect(link(page, profile.phone)).toHaveAttribute('href', 'tel:' + profile.phone)
+  expect(profile).not.toHaveProperty('phone')
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0)
+  await expect(page.locator('#contact')).not.toHaveText(/\+\d{7,}/)
   await expect(link(page, profile.email)).toHaveAttribute('href', 'mailto:' + profile.email)
   await expect(link(page, 'github.com/Josh20003')).toHaveAttribute('href', profile.github)
   const linkedin = link(page, 'LinkedIn')

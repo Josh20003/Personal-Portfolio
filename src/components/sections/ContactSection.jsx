@@ -6,7 +6,7 @@ import './ContactSection.css'
 
 export default function ContactSection() {
   const [feedback, setFeedback] = useState('')
-  const { name, headline, location, email, phone, github, linkedin, links } = profile
+  const { name, headline, location, email, github, linkedin, links } = profile
   function compose(event) {
     event.preventDefault()
     const fields = new FormData(event.currentTarget)
@@ -50,10 +50,6 @@ export default function ContactSection() {
         <button className="secondary" onClick={copy} aria-label="Copy email">
           <Icon name="copy" size={17} /> Copy
         </button>
-        <a href={'tel:' + phone}>
-          <Icon name="phone" />
-          {phone}
-        </a>
       </div>
       <p role="status">{feedback}</p>
       <div className="channels">
