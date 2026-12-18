@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { journalSections } from '../../data/projects'
+import { badgePages } from '../../data/badges'
 import Icon from '../Icon'
+import BadgePage from './BadgePage'
 import ProjectCard from './ProjectCard'
 import './QuestBook.css'
 
@@ -76,9 +78,10 @@ export default function QuestBook({ entries, section }) {
   const [wide, setWide] = useState(() => matchMedia(spreadQuery).matches)
   const [anchor, setAnchor] = useState(0)
   const [outgoing, setOutgoing] = useState(null)
-  const perPage = wide && entries.length > 1 ? 2 : 1
+  const collection = section === 'Badges' ? badgePages(entries) : null
+  const perPage = !collection && wide && entries.length > 1 ? 2 : 1
   const page = Math.floor(anchor / perPage)
-  const total = Math.ceil(entries.length / perPage)
+  const total = collection?.length ?? Math.ceil(entries.length / perPage)
   const busy = outgoing !== null
   const desk = useRef(null)
   const indexTarget = useRef(null)
@@ -142,7 +145,9 @@ export default function QuestBook({ entries, section }) {
 
   return (
     <div
-      className={'quest-book ' + (perPage === 2 ? 'spread' : 'single')}
+      className={
+        'quest-book ' + (collection ? 'single badge-book' : perPage === 2 ? 'spread' : 'single')
+      }
       data-turn={busy ? (page > outgoing ? 'forward' : 'backward') : undefined}
     >
       <span className="brass top-left" aria-hidden="true" />
@@ -150,29 +155,41 @@ export default function QuestBook({ entries, section }) {
       <span className="brass bottom-left" aria-hidden="true" />
       <span className="brass bottom-right" aria-hidden="true" />
       <div className="book-desk" ref={desk}>
-        {entries.map((project, i) =>
-          sheet(
-            i,
-            project.id,
-            <>
-              <Icon
-                name={
-                  section !== 'Projects'
-                    ? 'shield'
-                    : project.technologies.includes('Flutter')
-                      ? 'phone'
-                      : 'window'
-                }
-                size={16}
-              />
-              {project.category || section}
-            </>,
-            <ProjectCard
-              project={project}
-              number={journalSections[section].indexOf(project) + 1}
-            />,
-          ),
-        )}
+        {collection
+          ? collection.map((items, i) =>
+              sheet(
+                i,
+                items[0].id,
+                <>
+                  <Icon name="trophy" size={16} />
+                  Badge collection
+                </>,
+                <BadgePage entries={items} />,
+              ),
+            )
+          : entries.map((project, i) =>
+              sheet(
+                i,
+                project.id,
+                <>
+                  <Icon
+                    name={
+                      section !== 'Projects'
+                        ? 'shield'
+                        : project.technologies.includes('Flutter')
+                          ? 'phone'
+                          : 'window'
+                    }
+                    size={16}
+                  />
+                  {project.category || section}
+                </>,
+                <ProjectCard
+                  project={project}
+                  number={journalSections[section].indexOf(project) + 1}
+                />,
+              ),
+            )}
         {perPage === 2 &&
           entries.length % 2 === 1 &&
           sheet(
@@ -201,7 +218,9 @@ export default function QuestBook({ entries, section }) {
             </div>,
           )}
       </div>
-      <BookNavigation page={page} total={total} turn={turn} busy={busy} />
+      {(!collection || total > 1) && (
+        <BookNavigation page={page} total={total} turn={turn} busy={busy} />
+      )}
     </div>
   )
 }

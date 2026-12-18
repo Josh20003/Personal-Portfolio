@@ -1,0 +1,229 @@
+.quest-book.single.badge-book {
+  max-width: 48rem;
+}
+.badge-book:not(:has(.book-nav)) {
+  padding-bottom: calc(var(--binding) + 0.6rem);
+}
+.badge-grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+}
+.badge-book:has(.book-nav) .badge-grid {
+  grid-template-rows: repeat(3, 1fr);
+}
+.badge-grid > * {
+  padding-block: clamp(0.6rem, 1.45vh, 1.15rem);
+}
+.badge-grid > :nth-child(n + 4) {
+  border-top: 1px solid #a3764059;
+}
+.badge-grid button {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  justify-items: center;
+  gap: 0.1rem;
+  color: #644229;
+  font: 600 clamp(0.65rem, 2.4cqi, 0.85rem)/1.25 var(--body);
+  text-align: center;
+}
+.badge-grid button:focus-visible {
+  outline: none;
+}
+.badge-grid button:focus-visible .badge-mount {
+  outline: 2px solid #86441a;
+  outline-offset: 4px;
+}
+.badge-grid strong {
+  margin-top: 0.55rem;
+  color: #351b19;
+  font:
+    bold clamp(0.7rem, 3.15cqi, 1.05rem)/1.2 Georgia,
+    serif;
+  max-width: 95%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  color: #196142;
+  font-weight: 800;
+}
+.badge-status svg {
+  stroke-width: 3;
+}
+.badge-mount,
+.badge-empty::before {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: min(26cqi, 8rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.badge-mount {
+  border: 2px solid #784019;
+  background:
+    radial-gradient(circle, #253553, #10192f 65%, #c28c3c 66%, #412716 68%, transparent 69%),
+    linear-gradient(135deg, #cd842b, #fff3ab 30%, #aa6126 72%, #ffdb70);
+  box-shadow:
+    0 2px 0 #582e1b,
+    0 4px 6px #70310550;
+  transition:
+    translate 180ms,
+    box-shadow 180ms;
+}
+.badge-mount::before,
+.badge-mount::after,
+.badge-empty::after {
+  content: '';
+  position: absolute;
+  width: 8%;
+  aspect-ratio: 1;
+  rotate: 45deg;
+  background: linear-gradient(135deg, #fff4ad, #e99626);
+  border: 1px solid #713915;
+}
+.badge-mount::before {
+  left: -5%;
+}
+.badge-mount::after {
+  right: -5%;
+}
+.badge-art {
+  display: block;
+  width: 70%;
+  height: auto;
+  object-fit: contain;
+}
+svg.badge-art {
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 83%, 50% 100%, 0 83%);
+}
+.badge-grid button:is(:hover, :focus-visible, :active) .badge-mount {
+  translate: 0 -3px;
+  box-shadow:
+    0 2px 0 #874119,
+    0 4px 14px 3px #edaa37b3;
+}
+.badge-empty {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.badge-empty::before {
+  content: '';
+  box-sizing: border-box;
+  border: 1px solid #9a5d285c;
+  outline: 1px solid #9a5d283d;
+  outline-offset: -6px;
+  box-shadow:
+    inset 0 2px 6px #86512226,
+    0 1px #fff9da;
+}
+.badge-empty::after {
+  width: min(2cqi, 0.6rem);
+  background: #9a5d2824;
+  border-color: #9a5d2852;
+}
+html:has(.badge-dialog[open]) {
+  overflow: hidden;
+}
+.badge-dialog {
+  width: min(27rem, 100% - 2rem);
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  color: var(--text);
+  background:
+    url('/constellations.svg') center/500px,
+    var(--panel);
+  padding: 0;
+  border-radius: 14px;
+  border: 2px solid #d5a853;
+  box-shadow:
+    inset 0 0 0 4px var(--bg),
+    inset 0 0 0 5px #916339,
+    0 16px 52px #0009;
+}
+.badge-dialog::backdrop {
+  background: #050c1ddb;
+}
+.badge-dialog > div {
+  padding: clamp(1.3rem, 5vw, 2rem);
+  text-align: center;
+}
+.badge-dialog .control {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  padding: 0;
+  color: var(--gold);
+}
+.badge-dialog .badge-art {
+  width: clamp(5.75rem, 18vh, 8rem);
+  margin: 0 auto 0.85rem;
+}
+.badge-type {
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+  color: var(--gold);
+}
+.badge-dialog h3 {
+  margin-top: 0.35rem;
+  text-wrap: balance;
+  font: 700 clamp(1.45rem, 5vw, 1.85rem)/1.15 var(--pixel);
+  color: #fff2ce;
+}
+.badge-dialog dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 1rem;
+  margin-block: 1.05rem;
+  padding-block: 0.8rem;
+  border-block: 1px solid #ba90595e;
+  font-size: 0.91rem;
+}
+.badge-dialog dt,
+.badge-dialog p {
+  text-align: left;
+  color: var(--muted);
+}
+.badge-dialog dd {
+  justify-content: end;
+  text-align: right;
+  font-weight: 700;
+}
+.badge-dialog .badge-status {
+  color: var(--green);
+}
+.badge-dialog a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  color: var(--blue);
+}
+@media (min-width: 48rem) and (max-height: 820px) {
+  .badge-mount,
+  .badge-empty::before {
+    width: 6.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .badge-book,
+  .badge-dialog[open],
+  .folio-active .badge-mount {
+    animation: badge-reveal 240ms ease-out;
+  }
+}
+@keyframes badge-reveal {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}

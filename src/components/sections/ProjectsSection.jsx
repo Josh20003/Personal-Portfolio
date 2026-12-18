@@ -22,6 +22,7 @@ export default function ProjectsSection({ initialQuery = '' }) {
       entry.shortDescription,
       entry.fullDescription,
       ...(entry.technologies ?? []),
+      section === 'Badges' ? entry.status : '',
     ]
       .join(' ')
       .toLowerCase()

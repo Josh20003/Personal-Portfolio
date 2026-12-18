@@ -9,32 +9,27 @@ import {
   stopAmbience,
 } from '../utils/SoundManager'
 import { createPortal } from 'react-dom'
+import { createVillageMusic } from '../utils/villageMusic'
 import { read } from '../utils/storage'
 import Icon from './Icon'
 import './AudioControls.css'
 
 export default function AudioControls({ house, viewport, open, setOpen }) {
-  const audio = useRef(null)
+  const music = useRef(null)
   const button = useRef(null)
   const panel = useRef(null)
-  const request = useRef(0)
   const [prefs, refresh] = useState(preferences)
   const sheet = useRef(null)
-  const [playing, setPlaying] = useState(false)
+  const [musicState, setMusicState] = useState('off')
+  const playing = musicState === 'playing'
   const [nature, setNature] = useState(false)
   const natureRequest = useRef(0)
-  const [waiting, setWaiting] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
-    const player = audio.current
-    player.volume = preferences().volume
-    player.muted = preferences().muted
+    const player = createVillageMusic(preferences(), setMusicState)
+    music.current = player
     function stop() {
-      request.current++
-      player.pause()
-      setWaiting(false)
-      setPlaying(false)
       natureRequest.current++
       setNature(false)
       releaseAudio()
@@ -51,6 +46,7 @@ export default function AudioControls({ house, viewport, open, setOpen }) {
     return () => {
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('pointerdown', outside)
+      player.dispose()
       stop()
     }
   }, [setOpen])
@@ -85,31 +81,33 @@ export default function AudioControls({ house, viewport, open, setOpen }) {
     if (!started) setError('Nature sounds unavailable. Check audio permissions.')
   }
 
-  async function toggleMusic() {
-    const player = audio.current
-    const ticket = ++request.current
-    setError('')
-    if (!player.paused || waiting) {
-      player.pause()
-      setPlaying(false)
-      setWaiting(false)
-      return
-    }
-    setWaiting(true)
-    try {
-      await player.play()
-      if (ticket === request.current) setPlaying(!player.paused)
-    } catch {
-      if (ticket === request.current)
-        setError('Music could not start. Check audio permissions or try again.')
-    } finally {
-      if (ticket === request.current) setWaiting(false)
-    }
+  function updateMix(key, value) {
+    if (key === 'master') setVolume(value)
+    else setMix(key, value)
+    const next = preferences()
+    music.current.setMix(next)
+    refresh(next)
   }
+
+  const musicMessage = {
+    loading: 'Starting music… Press again to cancel.',
+    starting: 'Waiting for audio permission. Press Village music to retry.',
+    blocked: 'Tap or press a key to start music.',
+    interrupted: 'Music could not start. Press Village music to retry.',
+    unavailable: 'Music unavailable. Check your connection or audio support, then try again.',
+  }[musicState]
 
   const settings = (
     <div ref={sheet} className="audio-panel panel" id="audio-options" hidden={!open}>
-      <button onClick={toggleMusic} aria-pressed={playing} aria-label="Village music">
+      <button
+        data-music-control
+        onClick={() => {
+          setError(prefs.muted ? 'Unmute all to hear village music.' : '')
+          music.current.toggle()
+        }}
+        aria-pressed={playing}
+        aria-label="Village music"
+      >
         <Icon name="music" /> Village music <span className="switch" aria-hidden="true" />
       </button>
       <button
@@ -128,22 +126,9 @@ export default function AudioControls({ house, viewport, open, setOpen }) {
         {house === 'dungeon' ? 'Dungeon ambience' : house ? 'Hearth & magic' : 'Nature sounds'}
         <span className="switch" aria-hidden="true" />
       </button>
-      <label>
-        Master
-        <input
-          aria-label="Master volume"
-          type="range"
-          min="0"
-          max="100"
-          value={Math.round(prefs.volume * 100)}
-          onChange={(e) => {
-            audio.current.volume = e.target.valueAsNumber / 100
-            setVolume(audio.current.volume)
-            refresh(preferences())
-          }}
-        />
-      </label>
       {[
+        ['master', 'Master', prefs.volume],
+        ['musicVolume', 'Music', prefs.musicLevel],
         ['ambience', 'Ambient', prefs.ambientLevel],
         ['effects', 'Effects', prefs.effectsLevel],
       ].map(([key, name, value]) => (
@@ -155,26 +140,23 @@ export default function AudioControls({ house, viewport, open, setOpen }) {
             min="0"
             max="100"
             value={Math.round(value * 100)}
-            onChange={(e) => {
-              setMix(key, e.target.valueAsNumber / 100)
-              refresh(preferences())
-            }}
+            onChange={(e) => updateMix(key, e.target.valueAsNumber / 100)}
           />
         </label>
       ))}
       <button
+        data-music-control
         aria-pressed={prefs.muted}
         onClick={() => {
-          audio.current.muted = !prefs.muted
-          setMix('muted', !prefs.muted)
-          refresh(preferences())
+          setError('')
+          updateMix('muted', !prefs.muted)
         }}
       >
         <Icon name="mute" />
         Mute all
         <span className="switch" aria-hidden="true" />
       </button>
-      <p role="status">{waiting ? 'Starting music… Press again to cancel.' : error}</p>
+      <p role="status">{error || musicMessage}</p>
 
       {viewport && (
         <button
@@ -188,7 +170,7 @@ export default function AudioControls({ house, viewport, open, setOpen }) {
       )}
     </div>
   )
-  const controls = (
+  return (
     <div
       className="audio"
       ref={panel}
@@ -227,22 +209,5 @@ export default function AudioControls({ house, viewport, open, setOpen }) {
         ? open && createPortal(<div className="frame-shade">{settings}</div>, viewport)
         : settings}
     </div>
-  )
-  return (
-    <>
-      <audio
-        ref={audio}
-        loop
-        preload="none"
-        src="/village-theme.wav"
-        onPause={(e) => setPlaying(!e.currentTarget.paused)}
-        onError={() => {
-          setPlaying(false)
-          setWaiting(false)
-          setError('Music unavailable. Check your connection.')
-        }}
-      />
-      {controls}
-    </>
   )
 }

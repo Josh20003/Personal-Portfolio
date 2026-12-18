@@ -59,6 +59,14 @@
   font-size: 0.89rem;
   color: #ffaf9f;
 }
+@container (max-height: 30rem) {
+  .frame-shade .audio-panel {
+    padding-block: 0.6rem;
+  }
+  .frame-shade .audio-panel :is(button:not(:first-child), label) {
+    min-height: 44px;
+  }
+}
 @media (max-width: 56rem) {
   .audio-panel {
     right: -80px;

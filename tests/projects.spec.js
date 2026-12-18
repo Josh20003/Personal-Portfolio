@@ -55,13 +55,99 @@ test('project covers flip independently and reset on section and search changes'
   await search.fill('Flutter')
   await expect(card(page, 'JeepNi')).toBeVisible()
   await sections.getByRole('button', { name: 'Badges' }).press('Enter')
-  await expect(page.getByText('No badges yet')).toBeVisible()
+  await expect(page.locator('.badge-grid button')).toHaveCount(3)
   await expect(page.getByRole('searchbox', { name: 'Search badges' })).toHaveValue('')
-  await page.getByRole('button', { name: 'Browse projects' }).click()
+  await sections.getByRole('button', { name: 'Projects' }).click()
   await expect(search).toHaveValue('')
   await search.fill('unknown tool')
   await page.getByRole('button', { name: 'Clear filters' }).click()
   await expect(page.locator('.quest[data-flipped=false]')).toHaveCount(projects.length)
+})
+
+test('the badge book shows the uploaded training artwork, details and searchable records', async ({
+  page,
+}) => {
+  await page.getByRole('button', { name: 'Badges', exact: true }).click()
+  const grid = page.locator('.badge-grid')
+  await expect(grid.locator('.badge-empty[aria-hidden=true]')).toHaveCount(6)
+  const artwork = await grid
+    .locator('image')
+    .first()
+    .evaluate(async (el) => {
+      const image = new Image()
+      image.src = el.getAttribute('href')
+      await image.decode()
+      return [image.naturalWidth, image.naturalHeight]
+    })
+  expect(artwork).toEqual([925, 144])
+  await expect(page.locator('.book-nav')).toHaveCount(0)
+  for (const badge of journalSections.Badges) {
+    const entry = grid.getByRole('button', { name: badge.title, exact: true })
+    await expect(entry).toContainText(badge.shortTitle)
+    await expect(entry).toContainText('AWS Academy')
+    await expect(entry).toContainText('Trained')
+    await expect(entry.getByRole('img')).toHaveAttribute('viewBox', badge.viewBox)
+    await expect(entry.locator('image')).toHaveAttribute('href', badge.image)
+    await entry.press('Enter')
+    const dialog = page.getByRole('dialog', { name: badge.title })
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByRole('img')).toHaveAttribute('viewBox', badge.viewBox)
+    await expect(dialog.locator('dd')).toHaveText(['AWS Academy', badge.category, 'Trained'])
+    await expect(dialog).toContainText('Training Badge')
+    await expect(dialog.locator('p')).toHaveText(badge.fullDescription)
+    await expect(dialog.getByRole('link')).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await expect(entry).toBeFocused()
+  }
+  const search = page.getByRole('searchbox', { name: 'Search badges' })
+  await search.fill('cloud computing')
+  await expect(grid.getByRole('button')).toHaveCount(2)
+  await search.fill('artificial intelligence')
+  await expect(grid.getByRole('button')).toHaveCount(1)
+  await expect(grid).toContainText('Generative AI Foundations')
+  await search.fill('trained')
+  await expect(grid.getByRole('button')).toHaveCount(3)
+  await search.fill('certified')
+  await expect(page.getByText('No matching badges')).toBeVisible()
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(grid.getByRole('button')).toHaveCount(3)
+})
+
+test('nine badge positions and the detail panel fit phone, tablet and desktop widths', async ({
+  page,
+}) => {
+  await page.getByRole('button', { name: 'Badges', exact: true }).click()
+  const grid = page.locator('.badge-grid')
+  for (const width of [320, 390, 768, 1366]) {
+    await page.setViewportSize({ width, height: 768 })
+    if (width === 1366) {
+      await page.locator('#projects').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+      await expect(page.locator('.badge-book')).toBeInViewport({ ratio: 1 })
+    }
+    const positions = await grid.evaluate((el) => {
+      const style = getComputedStyle(el)
+      return {
+        slots: el.childElementCount,
+        columns: style.gridTemplateColumns.split(' ').length,
+        rows: style.gridTemplateRows.split(' ').length,
+        fits:
+          el.scrollWidth <= el.clientWidth &&
+          el.getBoundingClientRect().right <= innerWidth &&
+          [...el.querySelectorAll('button')].every((b) => b.scrollWidth <= b.clientWidth),
+      }
+    })
+    expect(positions).toEqual({ slots: 9, columns: 3, rows: 3, fits: true })
+    await grid.getByRole('button').last().click()
+    const modal = page.getByRole('dialog')
+    await expect(modal).toBeVisible()
+    expect(
+      await modal.evaluate(
+        (el) => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth,
+      ),
+    ).toBe(true)
+    await modal.getByRole('button', { name: 'Close badge details' }).click()
+    await expect(modal).toHaveCount(0)
+  }
 })
 
 test('project keyboard focus follows the visible face, supports scrolling and opens links independently', async ({

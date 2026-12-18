@@ -25,6 +25,7 @@ export const about = {
 
 export const profile = {
   name,
+  heroName: `Josh ${surname}`,
   headline,
   education,
   degree: 'Bachelor of Science in Information Technology',

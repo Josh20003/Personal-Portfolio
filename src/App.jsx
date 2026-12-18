@@ -247,7 +247,7 @@ function App() {
         <section id="home" className="hero" aria-labelledby="name">
           <div className="hero-inner">
             <h1 id="name">
-              <span>{profile.name}</span>
+              <span>{profile.heroName}</span>
             </h1>
             <p className="headline">{profile.headline}</p>
             {!classic && (

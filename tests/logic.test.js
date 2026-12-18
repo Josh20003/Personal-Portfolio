@@ -7,6 +7,7 @@ import { bestScore, save, read } from '../src/utils/storage.js'
 import { destinations } from '../src/data/navigation.js'
 import { safeLink } from '../src/utils/links.js'
 import { projects, journalSections, learningPlan } from '../src/data/projects.js'
+import { badgePages } from '../src/data/badges.js'
 import { skills, exercises } from '../src/data/skills.js'
 
 test('every junction reaches all five homes on connected, reversible road segments', () => {
@@ -156,6 +157,44 @@ test('only the four featured projects and verified skill relationships appear in
   assert.equal(journalSections.Certificate.length, 4)
   assert.equal(learningPlan.category, 'Learning plan')
   assert.ok(journalSections.Certificate.every((c) => c.title !== learningPlan.title))
+})
+
+test('badge pages keep the original order across nine-slot boundaries', () => {
+  for (const [count, sizes] of [
+    [0, []],
+    [9, [9]],
+    [10, [9, 1]],
+    [18, [9, 9]],
+    [19, [9, 9, 1]],
+  ]) {
+    const entries = Array.from({ length: count }, (_, id) => ({ id }))
+    const pages = badgePages(entries)
+    assert.deepEqual(
+      pages.map((items) => items.length),
+      sizes,
+    )
+    assert.deepEqual(pages.flat(), entries)
+  }
+})
+
+test('the journal lists the three distinct AWS Academy trainings without invented metadata', () => {
+  const badges = journalSections.Badges
+  assert.deepEqual(
+    badges.map((b) => [b.title, b.category, b.viewBox]),
+    [
+      ['AWS Academy Cloud Architecting', 'Cloud Computing', '51 18 92 98'],
+      ['AWS Academy Cloud Foundations', 'Cloud Computing', '412 18 92 98'],
+      ['AWS Academy Generative AI Foundations', 'Artificial Intelligence', '773 18 92 98'],
+    ],
+  )
+  assert.equal(new Set(badges.map((b) => b.id)).size, badges.length)
+  for (const badge of badges) {
+    assert.equal(badge.issuer, 'AWS Academy')
+    assert.equal(badge.type, 'Training Badge')
+    assert.equal(badge.status, 'Trained')
+    assert.equal(badge.image, '/aws-academy-training.png')
+    assert.ok(!badge.credentialUrl && !badge.credentialId && !badge.date)
+  }
 })
 
 test('skills, practice and project links resolve without trusting unsafe destinations', () => {

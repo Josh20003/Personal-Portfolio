@@ -176,8 +176,13 @@ test('weather and sound levels persist and muting never starts music', async ({ 
   await button(page, 'Audio settings').tap()
   await expect(page.getByRole('slider', { name: 'Effects volume' })).toHaveValue('45')
   await expect(page.getByRole('slider', { name: 'Ambient volume' })).toHaveValue('70')
-  await expect(page.locator('audio')).toHaveJSProperty('muted', true)
-  await expect(page.locator('audio')).toHaveJSProperty('paused', true)
+  await expect(button(page, 'Mute all')).toHaveAttribute('aria-pressed', 'true')
+  await expect(button(page, 'Village music')).toHaveAttribute('aria-pressed', 'false')
+  expect(
+    await page.evaluate(() =>
+      performance.getEntriesByType('resource').some((r) => r.name.endsWith('/village-theme.mp3')),
+    ),
+  ).toBe(false)
 })
 test('all five benches work by touch and a second tap stands up', async ({ page }) => {
   const player = page.locator('.traveler')

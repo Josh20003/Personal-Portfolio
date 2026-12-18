@@ -45,11 +45,18 @@ export async function startAmbience(house, weather = 'sunny') {
 }
 let generation = 0
 let enabled = read('village.sfx', 'on') === 'on'
-const stored = Number(read('village.volume', '.4'))
-let volume = stored >= 0 && stored <= 1 ? stored : 0.4
-const level = (key) => Math.min(1, Math.max(0, Number(read('village.' + key, '1')) || 0))
-let ambientLevel = level('ambience'),
-  effectsLevel = level('effects'),
+function level(key, fallback) {
+  const stored = read('village.' + key).trim()
+  const value = Number(stored)
+  return stored && value >= 0 && value <= 1 ? value : fallback
+}
+// New mixes start at unity master, with the same 40% ambience/effects output
+// as the original mixer. Preserve the submix of existing master settings.
+const defaultChannel = read('village.volume') ? 1 : 0.4
+let volume = level('volume', 1),
+  musicLevel = level('musicVolume', 0.5),
+  ambientLevel = level('ambience', defaultChannel),
+  effectsLevel = level('effects', defaultChannel),
   muted = read('village.muted', 'false') === 'true'
 const tones = {
   shelf: [196, 294, 392],
@@ -77,7 +84,14 @@ const tones = {
 }
 const voices = new Set()
 
-export const preferences = () => ({ enabled, volume, muted, ambientLevel, effectsLevel })
+export const preferences = () => ({
+  enabled,
+  volume,
+  muted,
+  musicLevel,
+  ambientLevel,
+  effectsLevel,
+})
 
 function silence() {
   generation++
@@ -99,6 +113,7 @@ function syncLevels() {
 }
 export function setMix(key, value) {
   if (key === 'muted') muted = value
+  else if (key === 'musicVolume') musicLevel = value
   else if (key === 'ambience') ambientLevel = value
   else effectsLevel = value
   save('village.' + key, String(value))
@@ -108,6 +123,8 @@ export function setMix(key, value) {
 export function setVolume(value) {
   volume = value
   syncLevels()
+  save('village.ambience', ambientLevel)
+  save('village.effects', effectsLevel)
   save('village.volume', value)
 }
 

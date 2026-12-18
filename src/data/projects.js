@@ -1,3 +1,4 @@
+import { badges } from './badges.js'
 import { profile } from './profile.js'
 
 const catalog = {
@@ -112,5 +113,5 @@ const certificates = [
 export const journalSections = {
   Projects: projects,
   Certificate: certificates,
-  Badges: [],
+  Badges: badges,
 }

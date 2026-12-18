@@ -58,7 +58,7 @@ Open the URL printed by Vite. No API keys, account or server database are needed
 | Browse skills | Find the Skill Tree between Quest Journal and Get in Touch, or use the Skills link. Drag empty space, scroll or swipe the chart. Choose a node to read examples, open a related journal entry, visit a source repository or follow the connected technology links. Professional view provides a searchable skills list with branch filters and a reset button. |
 | Practice | Answer Trace a route to open Test a detour. These optional exercises belong to the visitor. They reset on reload and never change the professional skills. |
 | Explore the Projects House | Select the central hologram or press E nearby to open the Quest Journal. Select a Room guide entry for immediate access, or press E near a display. The side displays in Projects and Skills are scenery. The four side displays in Projects House have no signs. |
-| Browse the journal | Choose Projects, Certificate or Badges. Search by project name, technology or category. The Certificate tab lists four credentials and a separate IBM learning plan. Switching sections clears the search. |
+| Browse the journal | Choose Projects, Certificate or Badges. Search by project name, technology or category. The Certificate tab lists four credentials and a separate IBM learning plan. Select a badge to read its training details. Switching sections clears the search. |
 | Turn pages | Use Previous page and Next page, or press Left and Right with a page control focused. Wide screens show two entries at a time. Phones show one. Search and section changes reset the journal to page one. |
 | Inspect projects | Click or tap a cover, or use Enter or Space on “Flip for details”. Scroll inside the card and open its links or screenshots. Click the card again or press Escape inside it to return. The book remembers the side of each card until you change the search or section. |
 | Use the terminal | Enter `help`, `about`, `education`, `skills`, `projects`, `contact`, `github`, `date` or `clear`. Up and Down recall history. Escape closes the dialog. This is a fixed command interpreter. |
@@ -68,7 +68,7 @@ Open the URL printed by Vite. No API keys, account or server database are needed
 | Play Snack Hunt | After Alex wakes up, collect ten snacks in 45 seconds. Steer with the direction buttons, arrows or WASD. Shift runs. |
 | Play Rune Memory | Choose four, six or eight pairs, then turn over two tiles at a time. Fewer turns and faster matches earn a bonus. |
 | Play Snake | Start or press Space while the board is visible. Use the arrow keys, WASD or the touch pad. Wrap across edges and avoid your tail. Each pickup adds 100 points and shortens the tick by 3 ms, down to 60 ms. Space pauses and resumes. |
-| Control audio | The speaker menu provides master, ambient and effects levels plus mute. Enable music and ambience separately. Sound stops when the tab is hidden. The soundscape changes with the room and weather. |
+| Control audio | Village music starts at 50% when permitted, or on the first tap, click or key press. The speaker menu saves the music switch and separate Master, Music, Ambient and Effects levels. Music pauses when the tab is hidden and resumes on return. Nature sounds remain optional. |
 
 Local storage remembers view, scenery, daylight, weather, movement and sound preferences and game scores. The original `snake_hiscore` remains readable. Village position and exercise progress last for the current visit. Starting a game pauses the room. Closing it restores the room and camera.
 
@@ -132,13 +132,13 @@ Edit `src/data/dogs.js` for coat-specific sprite IDs, greetings, spawn points, w
 
 `Environment.jsx` places separate SVG strokes, pools, waterfall columns, foam, vegetation and butterflies in terrain coordinates. Leave gaps for bridges and solid objects when changing the flow paths. The baked sails are covered by a fixed pixel-art patch generated with `node tools/draw-mill.mjs`. Only `public/mill-sails.svg` rotates, around (1450, 230). Set timing and Balanced exclusions in `Environment.css`. The nearby grass, leaves, ripples and lights use the coordinate arrays in `VillageMap.jsx`. Reduced motion starts the world paused, uses instant travel and suppresses CSS animation.
 
-The looped music file is `public/village-theme.wav`. Adjust effect tones and gain in `src/utils/SoundManager.js`. The Nature sounds switch generates the stream, breeze and bird calls in `src/utils/ambience.js` only on demand. Playback never needs a network audio service.
+“Lanterns by the Mill” is an original 72-second instrumental. The score and synthesizers in `tools/generate_music.py` render `public/village-theme.mp3` offline using NumPy, SciPy and SoundFile. No external samples are used. `src/utils/villageMusic.js` loops a single decoded buffer and fades its gain, with native MP3 playback on browsers without Web Audio. Adjust effect tones and gain in `src/utils/SoundManager.js`. The Nature sounds switch generates the stream, breeze and bird calls in `src/utils/ambience.js` only on demand. Playback never needs a network audio service.
 
 ## Configure portfolio content
 
-- **Profile and contact** — In `src/data/profile.js`, `profile` supplies the professional introduction, metadata and contact details. The character card and library use `about` to preserve the original short name and bio. Both use the same institution and professional title.
+- **Profile and contact** — In `src/data/profile.js`, `profile.heroName` supplies the main heading. `profile.name` retains the full name for the professional introduction, metadata and contact details. The character card and library use `about` to preserve the original short name and bio. Both use the same institution and professional title.
 - **Projects** — The ordered list in `src/data/projects.js` limits the journal, workshop, terminal and skill links to Expensify, EchoAI, JeepNi and Bitwise. Keep historical entries in `src/data/archivedProjects.js`. Screenshots use local `[path, alt]` pairs. Include repository or live URLs only when verified.
-- **Certificates and badges** — Keep certificate titles, issuers and dates in `src/data/projects.js`. The searchable `learningPlan` appears separately from the certificates. An optional `credentialUrl` can point to a local file or an HTTPS verification page.
+- **Certificates and badges** — Keep certificate titles, issuers and dates in `src/data/projects.js`. The searchable `learningPlan` appears separately from the certificates. The Badges tab reads `src/data/badges.js` in collection order, nine per page. Each AWS Academy `viewBox` frames one badge in the original upload. Only add a date or `credentialUrl` when the credential record supplies it.
 - **Skills** — In `src/data/skills.js`, a skill’s name matches the technologies on each project. Those matches generate the project links. Node.js and Dart are labeled as project technologies. The 19 established skills appear in the learned skills book and terminal. The chart and SVG share the same 960 × 678 coordinates. Visitor exercises are separate.
 - **Navigation** — In `src/data/navigation.js`, keep IDs in sync with the section registry, doors and section hashes. Icons use the path library in `src/components/Icon.jsx`.
 
@@ -163,7 +163,7 @@ Run `npm ci` followed by `npm run build` and serve the contents of `dist/` at th
 
 - If the page shows Professional view, use Explore village to restore the map. If villagers are stationary, check the pause control and device motion settings. For a stationary dog, check Let the dogs roam, move the pointer away and close any conversation. Trails can locate either dog beyond the current camera.
 - When movement stops, choose a visible road or return to the crossroads. Tap the map before using arrow keys so ordinary page scrolling remains available elsewhere.
-- When autoplay is blocked, explicitly start music from the speaker menu. Check tab visibility, mute and volume before diagnosing the WAV file.
+- If the first interaction does not unlock audio, use Village music in the speaker menu to retry. Check Mute all, Master and Music levels, browser permissions and the local MP3.
 - If scores disappear between visits, check browser storage restrictions. Private browsing and restricted contexts may limit persistence.
 - If a production preview looks stale, rebuild before testing. If the terminal or game chunk fails to load after a deploy, refresh and check that the complete matching asset directory was served.
 
