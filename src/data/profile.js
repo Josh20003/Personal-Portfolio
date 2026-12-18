@@ -35,7 +35,7 @@ export const profile = {
   email: 'johnjoshmenez@gmail.com',
   github: 'https://github.com/Josh20003',
   linkedin: 'https://www.linkedin.com/in/joshmenez/',
-  site: '',
+  site: 'https://personal-portfolio-gules-nine-57.vercel.app/',
   links: [],
 }
 
